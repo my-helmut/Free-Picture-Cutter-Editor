@@ -119,6 +119,10 @@
                         <i data-lucide="hexagon" class="w-3.5 h-3.5"></i>
                         <span data-i18n="polygon">Polygon</span>
                     </button>
+                    <button id="mode-rectangle" type="button" class="tool-btn px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 text-slate-400 hover:text-white transition" title="Drag to select a rectangular crop area (Hold Shift for square)">
+                        <i data-lucide="square" class="w-3.5 h-3.5"></i>
+                        <span data-i18n="rectangle">Rectangle</span>
+                    </button>
                 </div>
 
                 <!-- Ενσωματωμένη Μπάρα Ζουμ στην Εργαλειοθήκη -->
@@ -335,6 +339,7 @@
                 newPhoto: 'New Photo',
                 freehand: 'Freehand',
                 polygon: 'Polygon',
+                rectangle: 'Rectangle',
                 undo: 'Undo Move',
                 clear: 'Clear',
                 dropTitle: 'Add a photo',
@@ -343,6 +348,7 @@
                 supportedFormats: 'Supports PNG, JPG, WebP • Processed locally on your device',
                 hintFreehand: 'Hold click and draw around the object • Scroll wheel to zoom',
                 hintPolygon: 'Click for corners • Click start point or double-click to close',
+                hintRectangle: 'Drag to select a rectangle • Drag handles to resize • Shift for square',
                 cropSettings: 'Crop Settings',
                 noSelection: 'No selection',
                 readyToCrop: 'Ready to crop',
@@ -369,6 +375,8 @@
                 outlineCompleted: 'Outline completed! Click "Crop Selection".',
                 drawLargerShape: 'Draw a larger closed shape.',
                 polygonClosed: 'Polygon closed! Click "Crop Selection".',
+                rectangleCompleted: 'Rectangle selected! Adjust handles or click "Crop Selection".',
+                drawLargerRect: 'Drag to draw a larger rectangle.',
                 undoToast: 'Undid last move.',
                 clearToast: 'Selection cleared.',
                 cropSuccess: 'Crop completed successfully!',
@@ -383,6 +391,7 @@
                 newPhoto: 'Νέα Φωτογραφία',
                 freehand: 'Ελεύθερη Σχεδίαση',
                 polygon: 'Πολύγωνο',
+                rectangle: 'Ορθογώνιο',
                 undo: 'Αναίρεση Κίνησης',
                 clear: 'Καθαρισμός',
                 dropTitle: 'Προσθέστε μια φωτογραφία',
@@ -391,6 +400,7 @@
                 supportedFormats: 'Υποστηρίζονται PNG, JPG, WebP • Η επεξεργασία γίνεται τοπικά στη συσκευή σας',
                 hintFreehand: 'Κρατήστε πατημένο το κλικ και σχεδιάστε γύρω από το αντικείμενο • Ροδέλα για ζουμ',
                 hintPolygon: 'Κάντε κλικ για γωνίες • Κάντε κλικ στο αρχικό σημείο ή διπλό κλικ για κλείσιμο',
+                hintRectangle: 'Σύρετε για ορθογώνια επιλογή • Σύρετε τις λαβές για αλλαγή μεγέθους • Shift για τετράγωνο',
                 cropSettings: 'Ρυθμίσεις Περικοπής',
                 noSelection: 'Καμία επιλογή',
                 readyToCrop: 'Έτοιμο για περικοπή',
@@ -417,6 +427,8 @@
                 outlineCompleted: 'Το περίγραμμα ολοκληρώθηκε! Πατήστε «Περικοπή Επιλογής».',
                 drawLargerShape: 'Σχεδιάστε ένα μεγαλύτερο κλειστό σχήμα.',
                 polygonClosed: 'Το πολύγωνο έκλεισε! Πατήστε «Περικοπή Επιλογής».',
+                rectangleCompleted: 'Η ορθογώνια επιλογή είναι έτοιμη! Προσαρμόστε τις λαβές ή πατήστε «Περικοπή Επιλογής».',
+                drawLargerRect: 'Σύρετε για να σχεδιάσετε ένα μεγαλύτερο ορθογώνιο.',
                 undoToast: 'Αναιρέθηκε η τελευταία κίνηση.',
                 clearToast: 'Η επιλογή καθαρίστηκε.',
                 cropSuccess: 'Η περικοπή ολοκληρώθηκε με επιτυχία!',
@@ -436,6 +448,9 @@
             isClosed: false,
             points: [],
             hoverPoint: null,
+            rectStart: null,
+            rectAction: null,
+            rectOrigin: null,
             feather: 0,
             autoTrim: true,
             exportBg: 'transparent',
@@ -468,6 +483,7 @@
 
         const modeFreehandBtn = document.getElementById('mode-freehand');
         const modePolygonBtn = document.getElementById('mode-polygon');
+        const modeRectangleBtn = document.getElementById('mode-rectangle');
         const btnUndo = document.getElementById('btn-undo');
         const btnClear = document.getElementById('btn-clear');
 
@@ -501,6 +517,12 @@
         const btnBackToEdit = document.getElementById('btn-back-to-edit');
         const langButtons = document.querySelectorAll('.lang-btn');
 
+        function getCurrentModeHint() {
+            if (state.mode === 'polygon') return t('hintPolygon');
+            if (state.mode === 'rectangle') return t('hintRectangle');
+            return t('hintFreehand');
+        }
+
         // --- Εφαρμογή Γλώσσας στη Διεπαφή ---
         function applyLanguage(lang) {
             state.lang = translations[lang] ? lang : 'en';
@@ -519,7 +541,7 @@
             document.querySelectorAll('[data-i18n]').forEach((el) => {
                 const key = el.dataset.i18n;
                 if (key === 'hintFreehand') {
-                    el.textContent = state.mode === 'polygon' ? t('hintPolygon') : t('hintFreehand');
+                    el.textContent = getCurrentModeHint();
                     return;
                 }
                 const text = t(key);
@@ -764,22 +786,27 @@
         // --- Εναλλαγή Εργαλείων Σχεδίασης ---
         function setToolMode(mode) {
             state.mode = mode;
-            const freehandIcon = modeFreehandBtn.querySelector('svg, i');
-            const polygonIcon = modePolygonBtn.querySelector('svg, i');
+            const modeButtons = [
+                { key: 'freehand', btn: modeFreehandBtn },
+                { key: 'polygon', btn: modePolygonBtn },
+                { key: 'rectangle', btn: modeRectangleBtn }
+            ];
 
-            if (mode === 'freehand') {
-                modeFreehandBtn.className = 'tool-btn active px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 bg-indigo-600 text-white shadow transition';
-                modePolygonBtn.className = 'tool-btn px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 text-slate-400 hover:text-white transition';
-                if (freehandIcon) freehandIcon.classList.remove('text-indigo-400');
-                if (polygonIcon) polygonIcon.classList.add('text-indigo-400');
-                canvasHint.textContent = t('hintFreehand');
-            } else {
-                modePolygonBtn.className = 'tool-btn active px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 bg-indigo-600 text-white shadow transition';
-                modeFreehandBtn.className = 'tool-btn px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 text-slate-400 hover:text-white transition';
-                if (polygonIcon) polygonIcon.classList.remove('text-indigo-400');
-                if (freehandIcon) freehandIcon.classList.add('text-indigo-400');
-                canvasHint.textContent = t('hintPolygon');
-            }
+            modeButtons.forEach(({ key, btn }) => {
+                const isActive = key === mode;
+                const icon = btn.querySelector('svg, i');
+                if (isActive) {
+                    btn.className = 'tool-btn active px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 bg-indigo-600 text-white shadow transition';
+                    if (icon) icon.classList.remove('text-indigo-400');
+                } else {
+                    btn.className = 'tool-btn px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 text-slate-400 hover:text-white transition';
+                    if (icon) icon.classList.add('text-indigo-400');
+                }
+            });
+
+            canvasHint.textContent = getCurrentModeHint();
+            canvas.style.cursor = state.isSpacePressed ? 'grab' : 'crosshair';
+
             if (state.points.length > 0 || state.croppedCanvas) {
                 saveHistorySnapshot();
             }
@@ -788,6 +815,109 @@
 
         modeFreehandBtn.addEventListener('click', () => setToolMode('freehand'));
         modePolygonBtn.addEventListener('click', () => setToolMode('polygon'));
+        modeRectangleBtn.addEventListener('click', () => setToolMode('rectangle'));
+
+        // --- Βοηθητικές συναρτήσεις Ορθογώνιας Επιλογής ---
+        function rectToPoints(r) {
+            return [
+                { x: r.x, y: r.y },
+                { x: r.x + r.w, y: r.y },
+                { x: r.x + r.w, y: r.y + r.h },
+                { x: r.x, y: r.y + r.h }
+            ];
+        }
+
+        function getRectFromPoints(points = state.points) {
+            if (!points || points.length !== 4) return null;
+            const minX = Math.min(points[0].x, points[1].x, points[2].x, points[3].x);
+            const maxX = Math.max(points[0].x, points[1].x, points[2].x, points[3].x);
+            const minY = Math.min(points[0].y, points[1].y, points[2].y, points[3].y);
+            const maxY = Math.max(points[0].y, points[1].y, points[2].y, points[3].y);
+            return { x: minX, y: minY, w: maxX - minX, h: maxY - minY };
+        }
+
+        function isAxisAlignedRectangle(pts) {
+            if (!pts || pts.length !== 4) return false;
+            const eps = 1e-3;
+            return (
+                Math.abs(pts[0].y - pts[1].y) < eps &&
+                Math.abs(pts[1].x - pts[2].x) < eps &&
+                Math.abs(pts[2].y - pts[3].y) < eps &&
+                Math.abs(pts[3].x - pts[0].x) < eps
+            );
+        }
+
+        function getRectHandles(r) {
+            const handles = [
+                { id: 'nw', x: r.x, y: r.y },
+                { id: 'ne', x: r.x + r.w, y: r.y },
+                { id: 'se', x: r.x + r.w, y: r.y + r.h },
+                { id: 'sw', x: r.x, y: r.y + r.h }
+            ];
+            if (r.w >= 24) {
+                handles.push(
+                    { id: 'n', x: r.x + r.w / 2, y: r.y },
+                    { id: 's', x: r.x + r.w / 2, y: r.y + r.h }
+                );
+            }
+            if (r.h >= 24) {
+                handles.push(
+                    { id: 'e', x: r.x + r.w, y: r.y + r.h / 2 },
+                    { id: 'w', x: r.x, y: r.y + r.h / 2 }
+                );
+            }
+            return handles;
+        }
+
+        function hitTestRect(pt) {
+            if (state.mode !== 'rectangle' || !state.isClosed || state.points.length !== 4) return null;
+            const r = getRectFromPoints();
+            if (!r || r.w < 4 || r.h < 4) return null;
+            const hitRadius = Math.max(6, 10 / state.zoom);
+
+            for (const h of getRectHandles(r)) {
+                if (Math.hypot(pt.x - h.x, pt.y - h.y) <= hitRadius) {
+                    return h.id;
+                }
+            }
+
+            if (pt.x >= r.x && pt.x <= r.x + r.w && pt.y >= r.y && pt.y <= r.y + r.h) {
+                return 'move';
+            }
+            return null;
+        }
+
+        function getRectCursor(hit) {
+            switch (hit) {
+                case 'nw':
+                case 'se':
+                    return 'nwse-resize';
+                case 'ne':
+                case 'sw':
+                    return 'nesw-resize';
+                case 'n':
+                case 's':
+                    return 'ns-resize';
+                case 'e':
+                case 'w':
+                    return 'ew-resize';
+                case 'move':
+                    return 'move';
+                default:
+                    return 'crosshair';
+            }
+        }
+
+        function getFullResRectDimensions() {
+            if (!state.image || canvas.width === 0 || canvas.height === 0) return null;
+            const r = getRectFromPoints();
+            if (!r || r.w < 1 || r.h < 1) return null;
+            const ratioX = state.image.width / canvas.width;
+            const ratioY = state.image.height / canvas.height;
+            const w = Math.max(1, Math.min(state.image.width, Math.round(r.w * ratioX)));
+            const h = Math.max(1, Math.min(state.image.height, Math.round(r.h * ratioY)));
+            return { w, h };
+        }
 
         // --- Υπολογισμός συντεταγμένων δείκτη στον καμβά ---
         function getCanvasCoordinates(clientX, clientY) {
@@ -850,6 +980,35 @@
                 saveHistorySnapshot();
                 state.points.push(pt);
                 updateSelectionUI();
+            } else if (state.mode === 'rectangle') {
+                const hit = hitTestRect(pt);
+                if (hit === 'move') {
+                    const r = getRectFromPoints();
+                    saveHistorySnapshot();
+                    state.rectAction = 'move';
+                    state.rectOrigin = { x: r.x, y: r.y, w: r.w, h: r.h, pointerX: pt.x, pointerY: pt.y };
+                    state.isDrawing = true;
+                    canvas.style.cursor = 'grabbing';
+                    return;
+                }
+                if (hit) {
+                    const r = getRectFromPoints();
+                    saveHistorySnapshot();
+                    state.rectAction = hit;
+                    state.rectOrigin = { left: r.x, top: r.y, right: r.x + r.w, bottom: r.y + r.h };
+                    state.isDrawing = true;
+                    canvas.style.cursor = getRectCursor(hit);
+                    return;
+                }
+
+                saveHistorySnapshot();
+                state.rectAction = 'create';
+                state.rectStart = pt;
+                state.rectOrigin = null;
+                state.isClosed = false;
+                state.isDrawing = true;
+                state.points = rectToPoints({ x: pt.x, y: pt.y, w: 0, h: 0 });
+                updateSelectionUI();
             }
         }
 
@@ -873,6 +1032,69 @@
                 }
             } else if (state.mode === 'polygon' && !state.isClosed && state.points.length > 0) {
                 state.hoverPoint = pt;
+            } else if (state.mode === 'rectangle' && state.isDrawing && state.rectAction) {
+                if (state.rectAction === 'create' && state.rectStart) {
+                    let dx = pt.x - state.rectStart.x;
+                    let dy = pt.y - state.rectStart.y;
+                    if (e.shiftKey) {
+                        const sx = dx >= 0 ? 1 : -1;
+                        const sy = dy >= 0 ? 1 : -1;
+                        const maxW = sx > 0 ? canvas.width - state.rectStart.x : state.rectStart.x;
+                        const maxH = sy > 0 ? canvas.height - state.rectStart.y : state.rectStart.y;
+                        const size = Math.min(Math.max(Math.abs(dx), Math.abs(dy)), maxW, maxH);
+                        dx = sx * size;
+                        dy = sy * size;
+                    }
+                    const x = Math.min(state.rectStart.x, state.rectStart.x + dx);
+                    const y = Math.min(state.rectStart.y, state.rectStart.y + dy);
+                    state.points = rectToPoints({ x, y, w: Math.abs(dx), h: Math.abs(dy) });
+                    updateSelectionUI();
+                } else if (state.rectAction === 'move' && state.rectOrigin) {
+                    const dx = pt.x - state.rectOrigin.pointerX;
+                    const dy = pt.y - state.rectOrigin.pointerY;
+                    const newX = Math.max(0, Math.min(canvas.width - state.rectOrigin.w, state.rectOrigin.x + dx));
+                    const newY = Math.max(0, Math.min(canvas.height - state.rectOrigin.h, state.rectOrigin.y + dy));
+                    state.points = rectToPoints({ x: newX, y: newY, w: state.rectOrigin.w, h: state.rectOrigin.h });
+                } else if (state.rectOrigin) {
+                    let { left, top, right, bottom } = state.rectOrigin;
+                    const minSize = 4;
+                    const action = state.rectAction;
+
+                    if (action.includes('w')) left = Math.max(0, Math.min(right - minSize, pt.x));
+                    if (action.includes('e')) right = Math.min(canvas.width, Math.max(left + minSize, pt.x));
+                    if (action.includes('n')) top = Math.max(0, Math.min(bottom - minSize, pt.y));
+                    if (action.includes('s')) bottom = Math.min(canvas.height, Math.max(top + minSize, pt.y));
+
+                    if (e.shiftKey && action.length === 2) {
+                        const side = Math.max(right - left, bottom - top);
+                        if (action === 'se') {
+                            const s = Math.min(side, canvas.width - left, canvas.height - top);
+                            right = left + s;
+                            bottom = top + s;
+                        } else if (action === 'nw') {
+                            const s = Math.min(side, right, bottom);
+                            left = right - s;
+                            top = bottom - s;
+                        } else if (action === 'ne') {
+                            const s = Math.min(side, canvas.width - left, bottom);
+                            right = left + s;
+                            top = bottom - s;
+                        } else if (action === 'sw') {
+                            const s = Math.min(side, right, canvas.height - top);
+                            left = right - s;
+                            bottom = top + s;
+                        }
+                    }
+
+                    state.points = rectToPoints({ x: left, y: top, w: right - left, h: bottom - top });
+                    updateSelectionUI();
+                }
+            } else if (state.mode === 'rectangle' && !state.isDrawing && state.isClosed && !state.isSpacePressed) {
+                if (e.target === canvas) {
+                    canvas.style.cursor = getRectCursor(hitTestRect(pt));
+                } else {
+                    canvas.style.cursor = 'crosshair';
+                }
             }
         }
 
@@ -892,6 +1114,42 @@
                     if (state.history.length > 0) state.history.pop();
                     state.points = [];
                     showToast(t('drawLargerShape'), 'info');
+                }
+                updateSelectionUI();
+            } else if (state.mode === 'rectangle' && state.isDrawing) {
+                const action = state.rectAction;
+                const origin = state.rectOrigin;
+                state.isDrawing = false;
+                state.rectAction = null;
+                state.rectStart = null;
+                state.rectOrigin = null;
+                canvas.style.cursor = state.isSpacePressed ? 'grab' : 'crosshair';
+
+                const r = getRectFromPoints();
+                if (action === 'create') {
+                    if (r && r.w >= 4 && r.h >= 4) {
+                        state.isClosed = true;
+                        showToast(t('rectangleCompleted'), 'success');
+                    } else {
+                        if (state.history.length > 0) state.history.pop();
+                        state.points = [];
+                        state.isClosed = false;
+                        showToast(t('drawLargerRect'), 'info');
+                    }
+                } else if (action === 'move' && origin && r) {
+                    if (Math.abs(r.x - origin.x) < 0.5 && Math.abs(r.y - origin.y) < 0.5 && state.history.length > 0) {
+                        state.history.pop();
+                    }
+                } else if (origin && r) {
+                    if (
+                        Math.abs(r.x - origin.left) < 0.5 &&
+                        Math.abs(r.y - origin.top) < 0.5 &&
+                        Math.abs(r.x + r.w - origin.right) < 0.5 &&
+                        Math.abs(r.y + r.h - origin.bottom) < 0.5 &&
+                        state.history.length > 0
+                    ) {
+                        state.history.pop();
+                    }
                 }
                 updateSelectionUI();
             }
@@ -950,6 +1208,9 @@
                 state.points = prev.points;
                 state.isClosed = prev.isClosed;
                 state.isDrawing = false;
+                state.rectAction = null;
+                state.rectStart = null;
+                state.rectOrigin = null;
                 if (prev.croppedCanvas !== state.croppedCanvas) {
                     state.croppedCanvas = prev.croppedCanvas;
                     if (state.croppedCanvas) {
@@ -990,8 +1251,12 @@
         function resetSelection() {
             state.points = [];
             state.hoverPoint = null;
+            state.rectStart = null;
+            state.rectAction = null;
+            state.rectOrigin = null;
             state.isDrawing = false;
             state.isClosed = false;
+            canvas.style.cursor = state.isSpacePressed ? 'grab' : 'crosshair';
             updateSelectionUI();
         }
 
@@ -1002,11 +1267,19 @@
             btnClear.disabled = !hasPoints;
             btnCrop.disabled = !state.isClosed;
 
+            const rectDims = state.mode === 'rectangle' ? getFullResRectDimensions() : null;
+
             if (state.isClosed) {
-                selectionStatus.textContent = t('readyToCrop');
+                selectionStatus.textContent = rectDims ? `${rectDims.w} × ${rectDims.h} px` : t('readyToCrop');
                 selectionStatus.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-medium';
             } else if (hasPoints) {
-                selectionStatus.textContent = state.mode === 'polygon' ? t('pointsCount', state.points.length) : t('drawingStatus');
+                if (state.mode === 'polygon') {
+                    selectionStatus.textContent = t('pointsCount', state.points.length);
+                } else if (state.mode === 'rectangle' && rectDims) {
+                    selectionStatus.textContent = `${rectDims.w} × ${rectDims.h} px`;
+                } else {
+                    selectionStatus.textContent = t('drawingStatus');
+                }
                 selectionStatus.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30';
             } else {
                 selectionStatus.textContent = t('noSelection');
@@ -1031,6 +1304,9 @@
             } else if (e.key === 'Enter' && state.mode === 'polygon' && !state.isClosed && state.points.length >= 3) {
                 e.preventDefault();
                 closePolygon();
+            } else if (e.key === 'Enter' && state.isClosed && !btnCrop.disabled) {
+                e.preventDefault();
+                btnCrop.click();
             } else if (e.key === 'Escape') {
                 if (state.points.length > 0) {
                     saveHistorySnapshot();
@@ -1070,7 +1346,10 @@
             if (state.points.length > 0) {
                 ctx.save();
 
-                if (state.isClosed && state.points.length >= 3) {
+                const activeRect = state.mode === 'rectangle' ? getRectFromPoints() : null;
+                const shouldShadeOutside = (state.isClosed && state.points.length >= 3) || (activeRect && activeRect.w >= 2 && activeRect.h >= 2);
+
+                if (shouldShadeOutside) {
                     ctx.beginPath();
                     ctx.rect(0, 0, canvas.width, canvas.height);
                     ctx.moveTo(state.points[0].x, state.points[0].y);
@@ -1080,6 +1359,23 @@
                     ctx.closePath();
                     ctx.fillStyle = 'rgba(2, 6, 23, 0.58)';
                     ctx.fill('evenodd');
+                }
+
+                if (activeRect && activeRect.w > 30 && activeRect.h > 30) {
+                    ctx.beginPath();
+                    const thirdW = activeRect.w / 3;
+                    const thirdH = activeRect.h / 3;
+                    ctx.moveTo(activeRect.x + thirdW, activeRect.y);
+                    ctx.lineTo(activeRect.x + thirdW, activeRect.y + activeRect.h);
+                    ctx.moveTo(activeRect.x + thirdW * 2, activeRect.y);
+                    ctx.lineTo(activeRect.x + thirdW * 2, activeRect.y + activeRect.h);
+                    ctx.moveTo(activeRect.x, activeRect.y + thirdH);
+                    ctx.lineTo(activeRect.x + activeRect.w, activeRect.y + thirdH);
+                    ctx.moveTo(activeRect.x, activeRect.y + thirdH * 2);
+                    ctx.lineTo(activeRect.x + activeRect.w, activeRect.y + thirdH * 2);
+                    ctx.lineWidth = 1;
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+                    ctx.stroke();
                 }
 
                 ctx.beginPath();
@@ -1092,7 +1388,7 @@
                     ctx.lineTo(state.hoverPoint.x, state.hoverPoint.y);
                 }
 
-                if (state.isClosed) {
+                if (state.isClosed || state.mode === 'rectangle') {
                     ctx.closePath();
                 }
 
@@ -1116,6 +1412,16 @@
                         ctx.lineWidth = 1.5;
                         ctx.strokeStyle = '#ffffff';
                         ctx.stroke();
+                    });
+                } else if (activeRect && activeRect.w >= 4 && activeRect.h >= 4) {
+                    const handleSize = Math.max(6, Math.min(11, 9 / state.zoom));
+                    const half = handleSize / 2;
+                    getRectHandles(activeRect).forEach((h) => {
+                        ctx.fillStyle = h.id.length === 2 ? '#6366f1' : '#e2e8f0';
+                        ctx.strokeStyle = '#ffffff';
+                        ctx.lineWidth = 1.5;
+                        ctx.fillRect(h.x - half, h.y - half, handleSize, handleSize);
+                        ctx.strokeRect(h.x - half, h.y - half, handleSize, handleSize);
                     });
                 }
 
@@ -1161,41 +1467,55 @@
             });
 
             const pad = Math.ceil(state.feather * 2);
-            minX = Math.max(0, Math.floor(minX - pad));
-            minY = Math.max(0, Math.floor(minY - pad));
-            maxX = Math.min(state.image.width, Math.ceil(maxX + pad));
-            maxY = Math.min(state.image.height, Math.ceil(maxY + pad));
+            const pureRect = isAxisAlignedRectangle(fullPoints) && state.feather === 0;
 
-            const boxW = Math.max(1, maxX - minX);
-            const boxH = Math.max(1, maxY - minY);
-
-            const maskCanvas = document.createElement('canvas');
-            maskCanvas.width = boxW;
-            maskCanvas.height = boxH;
-            const maskCtx = maskCanvas.getContext('2d');
-
-            maskCtx.save();
-            if (state.feather > 0) {
-                maskCtx.filter = `blur(${state.feather}px)`;
-            }
-            maskCtx.beginPath();
-            maskCtx.moveTo(fullPoints[0].x - minX, fullPoints[0].y - minY);
-            for (let i = 1; i < fullPoints.length; i++) {
-                maskCtx.lineTo(fullPoints[i].x - minX, fullPoints[i].y - minY);
-            }
-            maskCtx.closePath();
-            maskCtx.fillStyle = '#ffffff';
-            maskCtx.fill();
-            maskCtx.restore();
-
+            let boxW, boxH;
             const cutCanvas = document.createElement('canvas');
-            cutCanvas.width = boxW;
-            cutCanvas.height = boxH;
             const cutCtx = cutCanvas.getContext('2d');
 
-            cutCtx.drawImage(state.image, minX, minY, boxW, boxH, 0, 0, boxW, boxH);
-            cutCtx.globalCompositeOperation = 'destination-in';
-            cutCtx.drawImage(maskCanvas, 0, 0);
+            if (pureRect) {
+                const rx = Math.max(0, Math.min(state.image.width - 1, Math.round(minX)));
+                const ry = Math.max(0, Math.min(state.image.height - 1, Math.round(minY)));
+                boxW = Math.max(1, Math.min(state.image.width - rx, Math.round(maxX) - rx));
+                boxH = Math.max(1, Math.min(state.image.height - ry, Math.round(maxY) - ry));
+
+                cutCanvas.width = boxW;
+                cutCanvas.height = boxH;
+                cutCtx.drawImage(state.image, rx, ry, boxW, boxH, 0, 0, boxW, boxH);
+            } else {
+                minX = Math.max(0, Math.floor(minX - pad));
+                minY = Math.max(0, Math.floor(minY - pad));
+                maxX = Math.min(state.image.width, Math.ceil(maxX + pad));
+                maxY = Math.min(state.image.height, Math.ceil(maxY + pad));
+
+                boxW = Math.max(1, maxX - minX);
+                boxH = Math.max(1, maxY - minY);
+
+                const maskCanvas = document.createElement('canvas');
+                maskCanvas.width = boxW;
+                maskCanvas.height = boxH;
+                const maskCtx = maskCanvas.getContext('2d');
+
+                maskCtx.save();
+                if (state.feather > 0) {
+                    maskCtx.filter = `blur(${state.feather}px)`;
+                }
+                maskCtx.beginPath();
+                maskCtx.moveTo(fullPoints[0].x - minX, fullPoints[0].y - minY);
+                for (let i = 1; i < fullPoints.length; i++) {
+                    maskCtx.lineTo(fullPoints[i].x - minX, fullPoints[i].y - minY);
+                }
+                maskCtx.closePath();
+                maskCtx.fillStyle = '#ffffff';
+                maskCtx.fill();
+                maskCtx.restore();
+
+                cutCanvas.width = boxW;
+                cutCanvas.height = boxH;
+                cutCtx.drawImage(state.image, minX, minY, boxW, boxH, 0, 0, boxW, boxH);
+                cutCtx.globalCompositeOperation = 'destination-in';
+                cutCtx.drawImage(maskCanvas, 0, 0);
+            }
 
             let finalCanvas = cutCanvas;
 
