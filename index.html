@@ -372,6 +372,7 @@
                 clearToast: 'Selection cleared.',
                 cropSuccess: 'Crop completed successfully!',
                 exportError: 'Error creating the image file.',
+                jpgTransparencyWarning: 'The original image may contain transparency. JPG does not support transparency, so transparent areas will be filled with white (or the selected background color).\n\nContinue saving as JPG?',
                 savedAsSuccess: (name) => `Image saved successfully as "${name}"!`,
                 downloadedSuccess: (name) => `File "${name}" saved to Downloads folder!`
             },
@@ -427,6 +428,7 @@
                 clearToast: 'Η επιλογή καθαρίστηκε.',
                 cropSuccess: 'Η περικοπή ολοκληρώθηκε με επιτυχία!',
                 exportError: 'Σφάλμα κατά τη δημιουργία του αρχείου εικόνας.',
+                jpgTransparencyWarning: 'Η αρχική εικόνα μπορεί να περιέχει διαφάνεια. Το JPG δεν υποστηρίζει διαφάνεια, οπότε οι διαφανείς περιοχές θα γεμίσουν με λευκό (ή το επιλεγμένο χρώμα φόντου).\n\nΣυνέχεια αποθήκευσης ως JPG;',
                 savedAsSuccess: (name) => `Η εικόνα αποθηκεύτηκε επιτυχώς ως "${name}"!`,
                 downloadedSuccess: (name) => `Το αρχείο "${name}" αποθηκεύτηκε στον φάκελο Λήψεις!`
             }
@@ -436,6 +438,9 @@
         const state = {
             lang: 'en',
             image: null,
+            originalType: '',
+            originalExtension: '',
+            originalSupportsTransparency: false,
             fileName: 'cropped-image',
             mode: 'rectangle',
             isDrawing: false,
@@ -629,11 +634,63 @@
             updateZoomUI();
         }
 
+        // --- Αναγνώριση Τύπου Αρχείου & Μορφής Εξαγωγής ---
+        const TRANSPARENCY_CAPABLE_TYPES = new Set([
+            'image/png',
+            'image/webp',
+            'image/gif',
+            'image/svg+xml',
+            'image/bmp',
+            'image/avif',
+            'image/tiff',
+            'image/x-icon',
+            'image/vnd.microsoft.icon'
+        ]);
+
+        const EXTENSION_TYPE_MAP = {
+            png: 'image/png',
+            jpg: 'image/jpeg',
+            jpeg: 'image/jpeg',
+            webp: 'image/webp',
+            gif: 'image/gif',
+            svg: 'image/svg+xml',
+            bmp: 'image/bmp',
+            avif: 'image/avif',
+            tif: 'image/tiff',
+            tiff: 'image/tiff',
+            ico: 'image/x-icon'
+        };
+
+        function getOriginalType(file) {
+            const reportedType = (file.type || '').toLowerCase();
+            if (reportedType) return reportedType;
+            const ext = (file.name.split('.').pop() || '').toLowerCase();
+            return EXTENSION_TYPE_MAP[ext] || '';
+        }
+
+        // Η μορφή εξαγωγής ακολουθεί το αρχικό format όπου είναι εφικτό.
+        function getPreferredExportFormat(originalType) {
+            const type = (originalType || '').toLowerCase();
+            if (type === 'image/jpeg' || type === 'image/jpg') return 'image/jpeg';
+            if (type === 'image/webp') return 'image/webp';
+            // PNG είναι η ασφαλής επιλογή για όλα τα άλλα formats (διατηρεί διαφάνεια).
+            return 'image/png';
+        }
+
         // --- Φόρτωση Φωτογραφίας ---
         function loadImageFile(file) {
-            if (!file.type.startsWith('image/')) {
+            const originalType = getOriginalType(file);
+            if (!originalType.startsWith('image/')) {
                 showToast(t('invalidImage'), 'error');
                 return;
+            }
+
+            state.originalType = originalType;
+            state.originalExtension = (file.name.split('.').pop() || '').toLowerCase();
+            state.originalSupportsTransparency = TRANSPARENCY_CAPABLE_TYPES.has(originalType);
+
+            if (exportFormatSelect) {
+                exportFormatSelect.value = getPreferredExportFormat(originalType);
             }
 
             const reader = new FileReader();
@@ -1646,6 +1703,14 @@
             if (!state.croppedCanvas) return;
 
             const mimeType = exportFormatSelect.value;
+
+            // Sicherheitsfrage: JPG kennt keine Transparenz, obwohl das Original sie haben könnte.
+            if (mimeType === 'image/jpeg' && state.originalSupportsTransparency) {
+                if (!window.confirm(t('jpgTransparencyWarning'))) {
+                    return;
+                }
+            }
+
             const extMap = {
                 'image/png': 'png',
                 'image/jpeg': 'jpg',
