@@ -102,7 +102,7 @@
     </header>
 
     <!-- Κυρίως Περιοχή Εφαρμογής -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex flex-col lg:flex-row gap-6">
+    <main class="flex-1 w-full mx-auto px-4 sm:px-6 py-6 flex flex-col lg:flex-row gap-6">
 
         <!-- Αριστερή / Κεντρική Περιοχή: Καμβάς Σχεδίασης -->
         <section class="flex-1 flex flex-col bg-studio-panel border border-studio-border rounded-2xl overflow-hidden shadow-2xl min-h-[460px] sm:min-h-[540px]">
@@ -111,15 +111,15 @@
             <div id="editor-toolbar" class="hidden flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-slate-900/80 border-b border-studio-border">
                 <!-- Επιλογή Λειτουργίας Σχεδίασης -->
                 <div class="flex items-center gap-1.5 bg-slate-950 p-1 rounded-xl border border-studio-border">
-                    <button id="mode-freehand" type="button" class="tool-btn active px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 bg-indigo-600 text-white shadow transition" title="Freehand Drawing (Lasso)">
-                        <i data-lucide="pen-tool" class="w-3.5 h-3.5"></i>
+                    <button id="mode-freehand" type="button" class="tool-btn px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 text-slate-400 hover:text-white transition" title="Freehand Drawing (Lasso)">
+                        <i data-lucide="pen-tool" class="w-3.5 h-3.5 text-indigo-400"></i>
                         <span data-i18n="freehand">Freehand</span>
                     </button>
                     <button id="mode-polygon" type="button" class="tool-btn px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 text-slate-400 hover:text-white transition" title="Click for straight lines (Double-click or Enter to close)">
-                        <i data-lucide="hexagon" class="w-3.5 h-3.5"></i>
+                        <i data-lucide="hexagon" class="w-3.5 h-3.5 text-indigo-400"></i>
                         <span data-i18n="polygon">Polygon</span>
                     </button>
-                    <button id="mode-rectangle" type="button" class="tool-btn px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 text-slate-400 hover:text-white transition" title="Drag to select a rectangular crop area (Hold Shift for square)">
+                    <button id="mode-rectangle" type="button" class="tool-btn active px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 bg-indigo-600 text-white shadow transition" title="Drag to select a rectangular crop area (Hold Shift for square)">
                         <i data-lucide="square" class="w-3.5 h-3.5"></i>
                         <span data-i18n="rectangle">Rectangle</span>
                     </button>
@@ -443,7 +443,7 @@
             lang: 'en',
             image: null,
             fileName: 'cropped-image',
-            mode: 'freehand',
+            mode: 'rectangle',
             isDrawing: false,
             isClosed: false,
             points: [],
