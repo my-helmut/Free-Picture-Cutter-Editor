@@ -291,12 +291,6 @@
                         <span data-i18n="saveToComputer">Save to Computer</span>
                     </button>
 
-                    <!-- Γρήγορη Λήψη στις Λήψεις -->
-                    <button id="btn-download" type="button" class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-xs border border-studio-border flex items-center justify-center gap-2 transition active:scale-95">
-                        <i data-lucide="download" class="w-3.5 h-3.5 text-indigo-400"></i>
-                        <span data-i18n="quickDownload">Quick Download (Downloads)</span>
-                    </button>
-
                     <button id="btn-back-to-edit" type="button" class="w-full py-2 px-3 rounded-xl text-xs text-slate-400 hover:text-white hover:bg-slate-800/70 transition flex items-center justify-center gap-1.5">
                         <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
                         <span data-i18n="backToEdit">Back to editing</span>
@@ -357,7 +351,6 @@
                 fileNamePlaceholder: 'File name...',
                 formatLabel: 'Format:',
                 saveToComputer: 'Save to Computer',
-                quickDownload: 'Quick Download (Downloads)',
                 backToEdit: 'Back to editing',
                 invalidImage: 'Please select a valid image file.',
                 photoLoaded: 'Photo loaded! Draw the outline around your subject.',
@@ -413,7 +406,6 @@
                 fileNamePlaceholder: 'Όνομα αρχείου...',
                 formatLabel: 'Μορφή:',
                 saveToComputer: 'Αποθήκευση στον Υπολογιστή',
-                quickDownload: 'Γρήγορη Λήψη (Downloads)',
                 backToEdit: 'Επιστροφή στην επεξεργασία',
                 invalidImage: 'Παρακαλώ επιλέξτε ένα έγκυρο αρχείο εικόνας.',
                 photoLoaded: 'Η φωτογραφία φορτώθηκε! Σχεδιάστε το περίγραμμα.',
@@ -512,7 +504,6 @@
         const exportFilenameInput = document.getElementById('export-filename');
         const exportFormatSelect = document.getElementById('export-format');
         const btnSaveAs = document.getElementById('btn-save-as');
-        const btnDownload = document.getElementById('btn-download');
         const btnBackToEdit = document.getElementById('btn-back-to-edit');
         const langButtons = document.querySelectorAll('.lang-btn');
 
@@ -1699,7 +1690,7 @@
             showToast(t('downloadedSuccess', fullFileName), 'success');
         }
 
-        async function saveImageToComputer(useFilePicker = false) {
+        async function saveImageToComputer() {
             if (!state.croppedCanvas) return;
 
             const mimeType = exportFormatSelect.value;
@@ -1729,7 +1720,7 @@
                     return;
                 }
 
-                if (useFilePicker && 'showSaveFilePicker' in window) {
+                if ('showSaveFilePicker' in window) {
                     try {
                         const fileHandle = await window.showSaveFilePicker({
                             suggestedName: fullFileName,
@@ -1754,8 +1745,7 @@
             }, mimeType, 0.95);
         }
 
-        btnSaveAs.addEventListener('click', () => saveImageToComputer(true));
-        btnDownload.addEventListener('click', () => saveImageToComputer(false));
+        btnSaveAs.addEventListener('click', () => saveImageToComputer());
 
         btnBackToEdit.addEventListener('click', () => {
             resetResult();
