@@ -142,6 +142,10 @@
 
                 <!-- Ενέργειες Σχεδίου -->
                 <div class="flex items-center gap-2">
+                    <button id="btn-pan-mode" type="button" aria-pressed="false" class="px-3 py-1.5 rounded-xl text-xs font-medium border flex items-center gap-1.5 transition bg-slate-800 hover:bg-indigo-600/30 hover:border-indigo-500/50 text-slate-200 border-studio-border" title="Move image instead of selection (Rectangle only)">
+                        <i data-lucide="hand" class="w-3.5 h-3.5 text-indigo-400"></i>
+                        <span class="hidden sm:inline" data-i18n="moveImage">Move image</span>
+                    </button>
                     <button id="btn-undo" type="button" disabled class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-indigo-600/30 hover:border-indigo-500/50 disabled:opacity-40 disabled:pointer-events-none text-slate-200 text-xs font-medium border border-studio-border flex items-center gap-1.5 transition" title="Undo last move (Ctrl+Z)">
                         <i data-lucide="undo-2" class="w-3.5 h-3.5 text-indigo-400"></i>
                         <span data-i18n="undo">Undo Move</span>
@@ -176,26 +180,6 @@
                 <div id="canvas-wrapper" class="hidden relative flex items-center justify-center m-auto">
                     <canvas id="editor-canvas" class="rounded-lg shadow-2xl border border-slate-800 cursor-crosshair"></canvas>
                 </div>
-
-                <!-- Μπάρα Μετακίνησης Αριστερά (Pan Left) -->
-                <button id="btn-pan-left" type="button" class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 z-20 w-9 h-24 rounded-2xl bg-slate-900/90 hover:bg-indigo-600/90 active:scale-95 backdrop-blur-md border border-slate-700/80 text-slate-200 hover:text-white shadow-xl flex items-center justify-center transition" title="Pan left">
-                    <i data-lucide="chevron-left" class="w-5 h-5"></i>
-                </button>
-
-                <!-- Μπάρα Μετακίνησης Δεξιά (Pan Right) -->
-                <button id="btn-pan-right" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 z-20 w-9 h-24 rounded-2xl bg-slate-900/90 hover:bg-indigo-600/90 active:scale-95 backdrop-blur-md border border-slate-700/80 text-slate-200 hover:text-white shadow-xl flex items-center justify-center transition" title="Pan right">
-                    <i data-lucide="chevron-right" class="w-5 h-5"></i>
-                </button>
-
-                <!-- Μπάρα Μετακίνησης Πάνω (Pan Up) -->
-                <button id="btn-pan-up" type="button" class="hidden absolute top-12 left-1/2 -translate-x-1/2 z-20 h-8 w-24 rounded-2xl bg-slate-900/90 hover:bg-indigo-600/90 active:scale-95 backdrop-blur-md border border-slate-700/80 text-slate-200 hover:text-white shadow-xl flex items-center justify-center transition" title="Pan up">
-                    <i data-lucide="chevron-up" class="w-5 h-5"></i>
-                </button>
-
-                <!-- Μπάρα Μετακίνησης Κάτω (Pan Down) -->
-                <button id="btn-pan-down" type="button" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 z-20 h-8 w-24 rounded-2xl bg-slate-900/90 hover:bg-indigo-600/90 active:scale-95 backdrop-blur-md border border-slate-700/80 text-slate-200 hover:text-white shadow-xl flex items-center justify-center transition" title="Pan down">
-                    <i data-lucide="chevron-down" class="w-5 h-5"></i>
-                </button>
 
                 <!-- Οδηγία επί της οθόνης -->
                 <div id="canvas-hint" class="hidden absolute top-3 left-1/2 -translate-x-1/2 bg-slate-950/90 backdrop-blur-md border border-slate-800 text-slate-300 text-xs px-3.5 py-1.5 rounded-full shadow-lg pointer-events-none whitespace-nowrap" data-i18n="hintFreehand">
@@ -348,6 +332,7 @@
                 rectangle: 'Rectangle',
                 undo: 'Undo Move',
                 clear: 'Clear',
+                moveImage: 'Move image',
                 dropTitle: 'Add a photo',
                 dropDesc: 'Drag and drop your image here or click the button to choose a file from your computer.',
                 chooseFile: 'Choose File',
@@ -355,6 +340,7 @@
                 hintFreehand: 'Hold click and draw around the object • Scroll wheel to zoom',
                 hintPolygon: 'Click for corners • Click start point or double-click to close',
                 hintRectangle: 'Drag to select a rectangle • Drag handles to resize • Shift for square',
+                hintPanImage: 'Drag to move the image • Scroll wheel to zoom',
                 cropSettings: 'Crop Settings',
                 noSelection: 'No selection',
                 readyToCrop: 'Ready to crop',
@@ -402,6 +388,7 @@
                 rectangle: 'Ορθογώνιο',
                 undo: 'Αναίρεση Κίνησης',
                 clear: 'Καθαρισμός',
+                moveImage: 'Μετακίνηση εικόνας',
                 dropTitle: 'Προσθέστε μια φωτογραφία',
                 dropDesc: 'Σύρετε και αφήστε την εικόνα σας εδώ ή πατήστε το κουμπί για επιλογή από τον υπολογιστή σας.',
                 chooseFile: 'Επιλογή Αρχείου',
@@ -409,6 +396,7 @@
                 hintFreehand: 'Κρατήστε πατημένο το κλικ και σχεδιάστε γύρω από το αντικείμενο • Ροδέλα για ζουμ',
                 hintPolygon: 'Κάντε κλικ για γωνίες • Κάντε κλικ στο αρχικό σημείο ή διπλό κλικ για κλείσιμο',
                 hintRectangle: 'Σύρετε για ορθογώνια επιλογή • Σύρετε τις λαβές για αλλαγή μεγέθους • Shift για τετράγωνο',
+                hintPanImage: 'Σύρετε για μετακίνηση της εικόνας • Ροδέλα για ζουμ',
                 cropSettings: 'Ρυθμίσεις Περικοπής',
                 noSelection: 'Καμία επιλογή',
                 readyToCrop: 'Έτοιμο για περικοπή',
@@ -471,6 +459,7 @@
             isPanning: false,
             panStart: { x: 0, y: 0 },
             isSpacePressed: false,
+            panImageMode: false,
             history: []
         };
 
@@ -504,10 +493,7 @@
         const btnZoomOut = document.getElementById('btn-zoom-out');
         const btnZoomReset = document.getElementById('btn-zoom-reset');
 
-        const btnPanLeft = document.getElementById('btn-pan-left');
-        const btnPanRight = document.getElementById('btn-pan-right');
-        const btnPanUp = document.getElementById('btn-pan-up');
-        const btnPanDown = document.getElementById('btn-pan-down');
+        const btnPanMode = document.getElementById('btn-pan-mode');
 
         const featherRange = document.getElementById('feather-range');
         const featherValue = document.getElementById('feather-value');
@@ -530,6 +516,7 @@
         const langButtons = document.querySelectorAll('.lang-btn');
 
         function getCurrentModeHint() {
+            if (state.mode === 'rectangle' && state.panImageMode) return t('hintPanImage');
             if (state.mode === 'polygon') return t('hintPolygon');
             if (state.mode === 'rectangle') return t('hintRectangle');
             return t('hintFreehand');
@@ -646,58 +633,6 @@
             updateZoomUI();
         }
 
-        // --- Μετακίνηση Καμβά (Pan) ---
-        function panCanvas(dx, dy) {
-            if (!state.image) return;
-            state.panOffset.x = Math.round(state.panOffset.x + dx);
-            state.panOffset.y = Math.round(state.panOffset.y + dy);
-            applyTransformToCanvas();
-        }
-
-        let panHoldInterval = null;
-        let panHoldTimeout = null;
-
-        function startContinuousPan(dx, dy) {
-            stopContinuousPan();
-            panCanvas(dx, dy);
-            panHoldTimeout = setTimeout(() => {
-                panHoldInterval = setInterval(() => {
-                    panCanvas(dx, dy);
-                }, 40);
-            }, 220);
-        }
-
-        function stopContinuousPan() {
-            clearTimeout(panHoldTimeout);
-            clearInterval(panHoldInterval);
-            panHoldTimeout = null;
-            panHoldInterval = null;
-        }
-
-        function bindPanButton(btn, dx, dy) {
-            if (!btn) return;
-            btn.addEventListener('mousedown', (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                startContinuousPan(dx, dy);
-            });
-            btn.addEventListener('touchstart', (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                startContinuousPan(dx, dy);
-            }, { passive: false });
-        }
-
-        const PAN_STEP = 45;
-        bindPanButton(btnPanLeft, -PAN_STEP, 0);
-        bindPanButton(btnPanRight, PAN_STEP, 0);
-        bindPanButton(btnPanUp, 0, -PAN_STEP);
-        bindPanButton(btnPanDown, 0, PAN_STEP);
-
-        window.addEventListener('mouseup', stopContinuousPan);
-        window.addEventListener('touchend', stopContinuousPan);
-        window.addEventListener('touchcancel', stopContinuousPan);
-
         // --- Φόρτωση Φωτογραφίας ---
         function loadImageFile(file) {
             if (!file.type.startsWith('image/')) {
@@ -730,10 +665,6 @@
                     canvasHint.classList.remove('hidden');
                     zoomBar.classList.remove('hidden');
                     zoomBar.classList.add('flex');
-                    btnPanLeft.classList.remove('hidden');
-                    btnPanRight.classList.remove('hidden');
-                    btnPanUp.classList.remove('hidden');
-                    btnPanDown.classList.remove('hidden');
 
                     resizeCanvas();
                     updateSelectionUI();
@@ -797,6 +728,37 @@
         }, { passive: false });
 
         // --- Εναλλαγή Εργαλείων Σχεδίασης ---
+        const PAN_BTN_INACTIVE = 'px-3 py-1.5 rounded-xl text-xs font-medium border flex items-center gap-1.5 transition bg-slate-800 hover:bg-indigo-600/30 hover:border-indigo-500/50 text-slate-200 border-studio-border';
+        const PAN_BTN_ACTIVE = 'px-3 py-1.5 rounded-xl text-xs font-medium border flex items-center gap-1.5 transition bg-indigo-600 hover:bg-indigo-500 text-white border-indigo-500 shadow';
+
+        function getIdleCursor() {
+            if (state.isSpacePressed) return 'grab';
+            if (state.mode === 'rectangle' && state.panImageMode) return 'grab';
+            return 'crosshair';
+        }
+
+        function updatePanModeUI() {
+            const active = state.mode === 'rectangle' && state.panImageMode;
+            btnPanMode.className = active ? PAN_BTN_ACTIVE : PAN_BTN_INACTIVE;
+            if (state.mode !== 'rectangle') {
+                btnPanMode.classList.add('hidden');
+            }
+            btnPanMode.setAttribute('aria-pressed', String(active));
+            const icon = btnPanMode.querySelector('svg, i');
+            if (icon) icon.classList.toggle('text-indigo-400', !active);
+        }
+
+        function setPanImageMode(enabled) {
+            state.panImageMode = Boolean(enabled) && state.mode === 'rectangle';
+            updatePanModeUI();
+            if (canvasHint) {
+                canvasHint.textContent = getCurrentModeHint();
+            }
+            if (!state.isPanning) {
+                canvas.style.cursor = getIdleCursor();
+            }
+        }
+
         function setToolMode(mode) {
             state.mode = mode;
             const modeButtons = [
@@ -819,7 +781,7 @@
 
             updateModeOptions();
             canvasHint.textContent = getCurrentModeHint();
-            canvas.style.cursor = state.isSpacePressed ? 'grab' : 'crosshair';
+            canvas.style.cursor = getIdleCursor();
 
             if (state.points.length > 0 || state.croppedCanvas) {
                 saveHistorySnapshot();
@@ -827,16 +789,18 @@
             resetSelection();
         }
 
-        // Auto-trim gilt nur für Freehand/Polygon; "Select all" nur für Rectangle
+        // Auto-trim gilt nur für Freehand/Polygon; "Select all" und Pan-Modus nur für Rectangle
         function updateModeOptions() {
             const isRectangle = state.mode === 'rectangle';
             autoTrimRow.classList.toggle('hidden', isRectangle);
             btnSelectAll.classList.toggle('hidden', !isRectangle);
+            setPanImageMode(state.panImageMode);
         }
 
         modeFreehandBtn.addEventListener('click', () => setToolMode('freehand'));
         modePolygonBtn.addEventListener('click', () => setToolMode('polygon'));
         modeRectangleBtn.addEventListener('click', () => setToolMode('rectangle'));
+        btnPanMode.addEventListener('click', () => setPanImageMode(!state.panImageMode));
 
         btnSelectAll.addEventListener('click', () => {
             if (state.mode !== 'rectangle' || !state.image) return;
@@ -988,6 +952,12 @@
 
             if (e.button !== undefined && e.button !== 0) return;
 
+            if (state.mode === 'rectangle' && state.panImageMode) {
+                e.preventDefault?.();
+                startPanDrag(e.clientX, e.clientY);
+                return;
+            }
+
             const pt = getCanvasCoordinates(e.clientX, e.clientY);
 
             if (state.mode === 'freehand') {
@@ -1126,11 +1096,15 @@
                     state.points = rectToPoints({ x: left, y: top, w: right - left, h: bottom - top });
                     updateSelectionUI();
                 }
-            } else if (state.mode === 'rectangle' && !state.isDrawing && state.isClosed && !state.isSpacePressed) {
-                if (e.target === canvas) {
-                    canvas.style.cursor = getRectCursor(hitTestRect(pt));
-                } else {
-                    canvas.style.cursor = 'crosshair';
+            } else if (state.mode === 'rectangle' && !state.isDrawing && !state.isSpacePressed) {
+                if (state.panImageMode) {
+                    canvas.style.cursor = 'grab';
+                } else if (state.isClosed) {
+                    if (e.target === canvas) {
+                        canvas.style.cursor = getRectCursor(hitTestRect(pt));
+                    } else {
+                        canvas.style.cursor = 'crosshair';
+                    }
                 }
             }
         }
@@ -1138,7 +1112,7 @@
         function handlePointerUp() {
             if (state.isPanning) {
                 state.isPanning = false;
-                canvas.style.cursor = state.isSpacePressed ? 'grab' : 'crosshair';
+                canvas.style.cursor = getIdleCursor();
                 return;
             }
 
@@ -1160,7 +1134,7 @@
                 state.rectAction = null;
                 state.rectStart = null;
                 state.rectOrigin = null;
-                canvas.style.cursor = state.isSpacePressed ? 'grab' : 'crosshair';
+                canvas.style.cursor = getIdleCursor();
 
                 const r = getRectFromPoints();
                 if (action === 'create') {
@@ -1225,11 +1199,17 @@
         }, { passive: false });
 
         window.addEventListener('touchmove', (e) => {
-            if (state.isPanning && e.touches.length === 2) {
+            if (state.isPanning && (e.touches.length === 2 || (state.panImageMode && e.touches.length === 1))) {
                 e.preventDefault();
-                const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
-                const midY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
-                handlePointerMove({ clientX: midX, clientY: midY });
+                let clientX, clientY;
+                if (e.touches.length === 2) {
+                    clientX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+                    clientY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+                } else {
+                    clientX = e.touches[0].clientX;
+                    clientY = e.touches[0].clientY;
+                }
+                handlePointerMove({ clientX, clientY });
             } else if (state.isDrawing && e.touches.length === 1) {
                 e.preventDefault();
                 handlePointerMove(e.touches[0]);
@@ -1293,7 +1273,7 @@
             state.rectOrigin = null;
             state.isDrawing = false;
             state.isClosed = false;
-            canvas.style.cursor = state.isSpacePressed ? 'grab' : 'crosshair';
+            canvas.style.cursor = getIdleCursor();
             updateSelectionUI();
         }
 
@@ -1367,7 +1347,7 @@
             if (e.code === 'Space') {
                 state.isSpacePressed = false;
                 if (!state.isPanning) {
-                    canvas.style.cursor = 'crosshair';
+                    canvas.style.cursor = getIdleCursor();
                 }
             }
         });
