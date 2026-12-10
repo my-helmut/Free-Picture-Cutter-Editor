@@ -228,11 +228,36 @@
                     <input type="range" id="feather-range" min="0" max="20" value="0" class="w-full accent-indigo-500 cursor-pointer h-1.5 bg-slate-800 rounded-lg">
                 </div>
 
-                <!-- Αυτόματο Κόψιμο Περιθωρίων -->
-                <label class="flex items-center justify-between cursor-pointer pt-1">
+                <!-- Επιλογή Φόντου / Πλήρωσης για Feathering & Export -->
+                <div class="space-y-1.5">
+                    <span class="text-xs text-slate-400 block" data-i18n="exportBgLabel">Export Background:</span>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" data-bg="transparent" class="bg-option-btn active flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl border border-indigo-500 bg-indigo-500/15 text-xs font-medium text-white transition">
+                            <span class="w-3.5 h-3.5 rounded-full checkerboard border border-slate-500 inline-block"></span>
+                            <span data-i18n="bgTransparent">Transparent</span>
+                        </button>
+                        <button type="button" data-bg="#ffffff" class="bg-option-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl border border-studio-border bg-slate-800/60 hover:bg-slate-800 text-xs font-medium text-slate-300 transition">
+                            <span class="w-3.5 h-3.5 rounded-full bg-white border border-slate-400 inline-block"></span>
+                            <span data-i18n="bgWhite">White</span>
+                        </button>
+                        <button type="button" data-bg="#000000" class="bg-option-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl border border-studio-border bg-slate-800/60 hover:bg-slate-800 text-xs font-medium text-slate-300 transition">
+                            <span class="w-3.5 h-3.5 rounded-full bg-black border border-slate-600 inline-block"></span>
+                            <span data-i18n="bgBlack">Black</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Αυτόματο Κόψιμο Περιθωρίων (μόνο Freehand & Polygon) -->
+                <label id="auto-trim-row" class="hidden flex items-center justify-between cursor-pointer pt-1">
                     <span class="text-xs text-slate-300 font-medium" data-i18n="autoTrim">Auto-trim transparent bounds</span>
                     <input type="checkbox" id="auto-trim" checked class="w-4 h-4 rounded accent-indigo-600 cursor-pointer">
                 </label>
+
+                <!-- Επιλογή Ολόκληρης της Εικόνας (μόνο Rectangle) -->
+                <button id="btn-select-all" type="button" disabled class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none text-slate-200 text-xs font-medium border border-studio-border flex items-center justify-center gap-2 transition active:scale-95">
+                    <i data-lucide="scan" class="w-3.5 h-3.5 text-indigo-400"></i>
+                    <span data-i18n="selectAll">Select all</span>
+                </button>
 
                 <!-- Κουμπί Εκτέλεσης Περικοπής -->
                 <button id="btn-crop" type="button" disabled class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 disabled:from-slate-800 disabled:to-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed text-white font-semibold text-sm shadow-lg shadow-indigo-600/20 transition flex items-center justify-center gap-2 active:scale-95">
@@ -260,27 +285,8 @@
                     <img id="result-image" alt="Cropped image" class="hidden max-w-full max-h-[260px] object-contain rounded shadow-lg">
                 </div>
 
-                <!-- Επιλογές Φόντου, Ονόματος, Μορφής & Αποθήκευσης -->
+                <!-- Επιλογές Ονόματος, Μορφής & Αποθήκευσης -->
                 <div id="export-controls" class="hidden space-y-3 pt-1">
-                    <!-- Επιλογή Φόντου Εξαγωγής -->
-                    <div class="space-y-1.5">
-                        <span class="text-xs text-slate-400 block" data-i18n="exportBgLabel">Export Background:</span>
-                        <div class="grid grid-cols-3 gap-2">
-                            <button type="button" data-bg="transparent" class="bg-option-btn active flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl border border-indigo-500 bg-indigo-500/15 text-xs font-medium text-white transition">
-                                <span class="w-3.5 h-3.5 rounded-full checkerboard border border-slate-500 inline-block"></span>
-                                <span data-i18n="bgTransparent">Transparent</span>
-                            </button>
-                            <button type="button" data-bg="#ffffff" class="bg-option-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl border border-studio-border bg-slate-800/60 hover:bg-slate-800 text-xs font-medium text-slate-300 transition">
-                                <span class="w-3.5 h-3.5 rounded-full bg-white border border-slate-400 inline-block"></span>
-                                <span data-i18n="bgWhite">White</span>
-                            </button>
-                            <button type="button" data-bg="#000000" class="bg-option-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl border border-studio-border bg-slate-800/60 hover:bg-slate-800 text-xs font-medium text-slate-300 transition">
-                                <span class="w-3.5 h-3.5 rounded-full bg-black border border-slate-600 inline-block"></span>
-                                <span data-i18n="bgBlack">Black</span>
-                            </button>
-                        </div>
-                    </div>
-
                     <!-- Όνομα Αρχείου & Μορφή (Format) -->
                     <div class="grid grid-cols-3 gap-2">
                         <div class="col-span-2 space-y-1">
@@ -356,6 +362,7 @@
                 pointsCount: (n) => `${n} points`,
                 feather: 'Edge feathering',
                 autoTrim: 'Auto-trim transparent bounds',
+                selectAll: 'Select all',
                 cropSelection: 'Crop Selection',
                 finalResult: 'Final Result',
                 resultPlaceholder: 'Your cropped image will appear here',
@@ -376,6 +383,7 @@
                 drawLargerShape: 'Draw a larger closed shape.',
                 polygonClosed: 'Polygon closed! Click "Crop Selection".',
                 rectangleCompleted: 'Rectangle selected! Adjust handles or click "Crop Selection".',
+                selectAllToast: 'Whole image selected. Click "Crop Selection".',
                 drawLargerRect: 'Drag to draw a larger rectangle.',
                 undoToast: 'Undid last move.',
                 clearToast: 'Selection cleared.',
@@ -408,6 +416,7 @@
                 pointsCount: (n) => `${n} σημεία`,
                 feather: 'Απάλυνση άκρων (Feather)',
                 autoTrim: 'Αυτόματη προσαρμογή ορίων (Trim)',
+                selectAll: 'Επιλογή όλης της εικόνας',
                 cropSelection: 'Περικοπή Επιλογής',
                 finalResult: 'Τελικό Αποτέλεσμα',
                 resultPlaceholder: 'Εδώ θα εμφανιστεί η περικομμένη εικόνα σας',
@@ -428,6 +437,7 @@
                 drawLargerShape: 'Σχεδιάστε ένα μεγαλύτερο κλειστό σχήμα.',
                 polygonClosed: 'Το πολύγωνο έκλεισε! Πατήστε «Περικοπή Επιλογής».',
                 rectangleCompleted: 'Η ορθογώνια επιλογή είναι έτοιμη! Προσαρμόστε τις λαβές ή πατήστε «Περικοπή Επιλογής».',
+                selectAllToast: 'Ολόκληρη η εικόνα επιλέχθηκε. Πατήστε «Περικοπή Επιλογής».',
                 drawLargerRect: 'Σύρετε για να σχεδιάσετε ένα μεγαλύτερο ορθογώνιο.',
                 undoToast: 'Αναιρέθηκε η τελευταία κίνηση.',
                 clearToast: 'Η επιλογή καθαρίστηκε.',
@@ -502,6 +512,8 @@
         const featherRange = document.getElementById('feather-range');
         const featherValue = document.getElementById('feather-value');
         const autoTrimCheckbox = document.getElementById('auto-trim');
+        const autoTrimRow = document.getElementById('auto-trim-row');
+        const btnSelectAll = document.getElementById('btn-select-all');
         const btnCrop = document.getElementById('btn-crop');
         const selectionStatus = document.getElementById('selection-status');
 
@@ -724,6 +736,7 @@
                     btnPanDown.classList.remove('hidden');
 
                     resizeCanvas();
+                    updateSelectionUI();
                     showToast(t('photoLoaded'), 'success');
                 };
                 img.src = event.target.result;
@@ -804,6 +817,7 @@
                 }
             });
 
+            updateModeOptions();
             canvasHint.textContent = getCurrentModeHint();
             canvas.style.cursor = state.isSpacePressed ? 'grab' : 'crosshair';
 
@@ -813,9 +827,32 @@
             resetSelection();
         }
 
+        // Auto-trim gilt nur für Freehand/Polygon; "Select all" nur für Rectangle
+        function updateModeOptions() {
+            const isRectangle = state.mode === 'rectangle';
+            autoTrimRow.classList.toggle('hidden', isRectangle);
+            btnSelectAll.classList.toggle('hidden', !isRectangle);
+        }
+
         modeFreehandBtn.addEventListener('click', () => setToolMode('freehand'));
         modePolygonBtn.addEventListener('click', () => setToolMode('polygon'));
         modeRectangleBtn.addEventListener('click', () => setToolMode('rectangle'));
+
+        btnSelectAll.addEventListener('click', () => {
+            if (state.mode !== 'rectangle' || !state.image) return;
+            if (canvas.width === 0 || canvas.height === 0) return;
+
+            saveHistorySnapshot();
+            state.points = rectToPoints({ x: 0, y: 0, w: canvas.width, h: canvas.height });
+            state.hoverPoint = null;
+            state.rectStart = null;
+            state.rectAction = null;
+            state.rectOrigin = null;
+            state.isDrawing = false;
+            state.isClosed = true;
+            updateSelectionUI();
+            showToast(t('selectAllToast'), 'success');
+        });
 
         // --- Βοηθητικές συναρτήσεις Ορθογώνιας Επιλογής ---
         function rectToPoints(r) {
@@ -1266,6 +1303,7 @@
             btnUndo.disabled = !canUndo;
             btnClear.disabled = !hasPoints;
             btnCrop.disabled = !state.isClosed;
+            btnSelectAll.disabled = !state.image || canvas.width === 0 || canvas.height === 0;
 
             const rectDims = state.mode === 'rectangle' ? getFullResRectDimensions() : null;
 
@@ -1519,7 +1557,7 @@
 
             let finalCanvas = cutCanvas;
 
-            if (state.autoTrim) {
+            if (state.autoTrim && state.mode !== 'rectangle') {
                 const imgData = cutCtx.getImageData(0, 0, boxW, boxH);
                 const data = imgData.data;
                 let top = boxH, left = boxW, right = -1, bottom = -1;
@@ -1690,6 +1728,7 @@
         });
 
         window.onload = function () {
+            updateModeOptions();
             applyLanguage('en');
             animate();
         };
