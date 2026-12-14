@@ -180,7 +180,7 @@
                         <i data-lucide="scan" class="w-3.5 h-3.5 text-indigo-400"></i>
                         <span data-i18n="selectAll">Select all</span>
                     </button>
-                    <button id="btn-pan-mode" type="button" aria-pressed="false" class="px-3 py-1.5 rounded-xl text-xs font-medium border flex items-center gap-1.5 transition bg-slate-800 hover:bg-indigo-600/30 hover:border-indigo-500/50 text-slate-200 border-studio-border" title="Move image instead of selection (Rectangle only)">
+                    <button id="btn-pan-mode" type="button" aria-pressed="false" class="px-3 py-1.5 rounded-xl text-xs font-medium border flex items-center gap-1.5 transition bg-slate-800 hover:bg-indigo-600/30 hover:border-indigo-500/50 text-slate-200 border-studio-border" title="Move image instead of drawing a selection">
                         <i data-lucide="hand" class="w-3.5 h-3.5 text-indigo-400"></i>
                         <span class="hidden sm:inline" data-i18n="moveImage">Move image</span>
                     </button>
@@ -585,7 +585,7 @@
         const langButtons = document.querySelectorAll('.lang-btn');
 
         function getCurrentModeHint() {
-            if (state.mode === 'rectangle' && state.panImageMode) return t('hintPanImage');
+            if (state.panImageMode) return t('hintPanImage');
             if (state.mode === 'polygon') return t('hintPolygon');
             if (state.mode === 'rectangle') return t('hintRectangle');
             return t('hintFreehand');
@@ -866,24 +866,20 @@
         const PAN_BTN_ACTIVE = 'px-3 py-1.5 rounded-xl text-xs font-medium border flex items-center gap-1.5 transition bg-indigo-600 hover:bg-indigo-500 text-white border-indigo-500 shadow';
 
         function getIdleCursor() {
-            if (state.isSpacePressed) return 'grab';
-            if (state.mode === 'rectangle' && state.panImageMode) return 'grab';
+            if (state.isSpacePressed || state.panImageMode) return 'grab';
             return 'crosshair';
         }
 
         function updatePanModeUI() {
-            const active = state.mode === 'rectangle' && state.panImageMode;
-            btnPanMode.className = active ? PAN_BTN_ACTIVE : PAN_BTN_INACTIVE;
-            if (state.mode !== 'rectangle') {
-                btnPanMode.classList.add('hidden');
-            }
-            btnPanMode.setAttribute('aria-pressed', String(active));
+            btnPanMode.className = state.panImageMode ? PAN_BTN_ACTIVE : PAN_BTN_INACTIVE;
+            btnPanMode.setAttribute('aria-pressed', String(state.panImageMode));
             const icon = btnPanMode.querySelector('svg, i');
-            if (icon) icon.classList.toggle('text-indigo-400', !active);
+            if (icon) icon.classList.toggle('text-indigo-400', !state.panImageMode);
         }
 
         function setPanImageMode(enabled) {
-            state.panImageMode = Boolean(enabled) && state.mode === 'rectangle';
+            state.panImageMode = Boolean(enabled);
+            if (state.panImageMode) state.hoverPoint = null;
             updatePanModeUI();
             if (canvasHint) {
                 canvasHint.textContent = getCurrentModeHint();
@@ -923,7 +919,7 @@
             resetSelection();
         }
 
-        // Auto-trim gilt nur für Freehand/Polygon; "Select all" und Pan-Modus nur für Rectangle
+        // Auto-trim gilt nur für Freehand/Polygon; "Select all" nur für Rectangle
         function updateModeOptions() {
             const isRectangle = state.mode === 'rectangle';
             autoTrimRow.classList.toggle('hidden', isRectangle);
@@ -1086,7 +1082,7 @@
 
             if (e.button !== undefined && e.button !== 0) return;
 
-            if (state.mode === 'rectangle' && state.panImageMode) {
+            if (state.panImageMode) {
                 e.preventDefault?.();
                 startPanDrag(e.clientX, e.clientY);
                 return;
@@ -1171,7 +1167,7 @@
                 if (dist > 2.5) {
                     state.points.push(pt);
                 }
-            } else if (state.mode === 'polygon' && !state.isClosed && state.points.length > 0) {
+            } else if (state.mode === 'polygon' && !state.panImageMode && !state.isClosed && state.points.length > 0) {
                 state.hoverPoint = pt;
             } else if (state.mode === 'rectangle' && state.isDrawing && state.rectAction) {
                 if (state.rectAction === 'create' && state.rectStart) {
@@ -1315,7 +1311,7 @@
         window.addEventListener('mouseup', handlePointerUp);
 
         canvas.addEventListener('dblclick', () => {
-            if (state.mode === 'polygon' && !state.isClosed && state.points.length >= 3) {
+            if (state.mode === 'polygon' && !state.panImageMode && !state.isClosed && state.points.length >= 3) {
                 closePolygon();
             }
         });

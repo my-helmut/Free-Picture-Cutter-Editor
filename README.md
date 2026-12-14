@@ -14,7 +14,7 @@ A freehand image cropping editor that runs entirely in the browser. Draw a selec
 
 - Zoom with the mouse wheel, the zoom slider, the +/− buttons, or reset it to 100%.
 - Pan by holding `Space` and dragging, or with the middle mouse button. This works in every mode.
-- **Move image** toggle (Rectangle mode only): while active, dragging moves the photo instead of the selection. One-finger touch dragging is supported too.
+- **Move image** toggle: in every selection mode, dragging moves the photo instead of creating or changing a selection. One-finger touch dragging is supported too.
 - **Undo Move** and **Clear** for the current selection.
 
 ### Crop settings
