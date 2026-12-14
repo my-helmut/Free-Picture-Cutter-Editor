@@ -48,6 +48,38 @@
             background-position: 0 0, 0 8px, 8px -8px, -8px 0;
         }
 
+        /* Modale Dialoge */
+        .modal-panel {
+            position: fixed;
+            inset: 0;
+            width: min(28rem, calc(100vw - 2rem));
+            max-height: calc(100dvh - 2rem);
+            margin: auto;
+            padding: 0;
+            overflow-y: auto;
+            color: #f1f5f9;
+            background: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 1rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+        }
+
+        .modal-panel::backdrop {
+            background: rgba(2, 6, 23, 0.8);
+            backdrop-filter: blur(2px);
+        }
+
+        #save-dialog {
+            margin-right: 1rem;
+            margin-left: auto;
+        }
+
+        @media (max-width: 640px) {
+            #save-dialog {
+                margin: auto;
+            }
+        }
+
         /* Ομαλός κύλινδρος κύλισης */
         ::-webkit-scrollbar {
             width: 8px;
@@ -97,6 +129,10 @@
                         <i data-lucide="image-plus" class="w-4 h-4 text-indigo-400"></i>
                         <span data-i18n="newPhoto">New Photo</span>
                     </button>
+                    <button id="btn-settings" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-medium border border-studio-border transition flex items-center gap-2 shadow-sm active:scale-95">
+                        <i data-lucide="sliders" class="w-4 h-4 text-indigo-400"></i>
+                        <span data-i18n="settings">Settings</span>
+                    </button>
 
                     <!-- Επιλογέας Γλώσσας (Default: Αγγλικά) -->
                     <div class="flex items-center bg-slate-900 p-1 rounded-xl border border-studio-border" role="group" aria-label="Language selector">
@@ -144,18 +180,33 @@
                 </div>
 
                 <!-- Ενέργειες Σχεδίου -->
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span id="selection-status" class="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700" data-i18n="noSelection">
+                        No selection
+                    </span>
+                    <button id="btn-select-all" type="button" disabled class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none text-slate-200 text-xs font-medium border border-studio-border flex items-center gap-1.5 transition active:scale-95">
+                        <i data-lucide="scan" class="w-3.5 h-3.5 text-indigo-400"></i>
+                        <span data-i18n="selectAll">Select all</span>
+                    </button>
                     <button id="btn-pan-mode" type="button" aria-pressed="false" class="px-3 py-1.5 rounded-xl text-xs font-medium border flex items-center gap-1.5 transition bg-slate-800 hover:bg-indigo-600/30 hover:border-indigo-500/50 text-slate-200 border-studio-border" title="Move image instead of selection (Rectangle only)">
                         <i data-lucide="hand" class="w-3.5 h-3.5 text-indigo-400"></i>
                         <span class="hidden sm:inline" data-i18n="moveImage">Move image</span>
+                    </button>
+                    <button id="btn-clear" type="button" disabled class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-950/60 hover:text-rose-300 hover:border-rose-800/60 disabled:opacity-40 disabled:pointer-events-none text-slate-200 text-xs font-medium border border-studio-border flex items-center gap-1.5 transition" title="Clear selection">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        <span class="hidden sm:inline" data-i18n="clear">Clear</span>
+                    </button>
+                    <button id="btn-crop" type="button" disabled class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 disabled:from-slate-800 disabled:to-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed text-white text-xs font-semibold border border-transparent disabled:border-studio-border shadow-sm transition flex items-center gap-1.5 active:scale-95">
+                        <i data-lucide="crop" class="w-3.5 h-3.5"></i>
+                        <span data-i18n="cropSelection">Crop Selection</span>
                     </button>
                     <button id="btn-undo" type="button" disabled class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-indigo-600/30 hover:border-indigo-500/50 disabled:opacity-40 disabled:pointer-events-none text-slate-200 text-xs font-medium border border-studio-border flex items-center gap-1.5 transition" title="Undo last move (Ctrl+Z)">
                         <i data-lucide="undo-2" class="w-3.5 h-3.5 text-indigo-400"></i>
                         <span data-i18n="undo">Undo Move</span>
                     </button>
-                    <button id="btn-clear" type="button" disabled class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-950/60 hover:text-rose-300 hover:border-rose-800/60 disabled:opacity-40 disabled:pointer-events-none text-slate-200 text-xs font-medium border border-studio-border flex items-center gap-1.5 transition" title="Clear selection">
-                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                        <span class="hidden sm:inline" data-i18n="clear">Clear</span>
+                    <button id="btn-save-as" type="button" disabled class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed text-white text-xs font-semibold border border-indigo-500 disabled:border-studio-border flex items-center gap-1.5 shadow-sm transition active:scale-95">
+                        <i data-lucide="folder-down" class="w-3.5 h-3.5"></i>
+                        <span data-i18n="save">Save</span>
                     </button>
                 </div>
             </div>
@@ -186,21 +237,24 @@
             </div>
         </section>
 
-        <!-- Δεξιός Πίνακας: Ρυθμίσεις Περικοπής & Αποτέλεσμα -->
-        <aside class="w-full lg:w-96 flex flex-col gap-5">
 
-            <!-- Κάρτα Επιλογών Περικοπής -->
-            <div class="bg-studio-panel border border-studio-border rounded-2xl p-5 shadow-xl flex flex-col gap-4">
-                <div class="flex items-center justify-between">
-                    <h3 class="text-sm font-semibold text-white flex items-center gap-2">
-                        <i data-lucide="sliders" class="w-4 h-4 text-indigo-400"></i>
-                        <span data-i18n="cropSettings">Crop Settings</span>
-                    </h3>
-                    <span id="selection-status" class="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700" data-i18n="noSelection">
-                        No selection
-                    </span>
-                </div>
+    </main>
 
+    <!-- Modaler Settings-Dialog -->
+    <dialog id="settings-dialog" class="modal-panel" aria-labelledby="settings-dialog-title">
+        <div class="p-5 flex flex-col gap-5">
+            <div class="flex items-center justify-between gap-4">
+                <h2 id="settings-dialog-title" class="text-base font-semibold text-white flex items-center gap-2">
+                    <i data-lucide="sliders" class="w-4 h-4 text-indigo-400"></i>
+                    <span data-i18n="settings">Settings</span>
+                </h2>
+                <button id="btn-settings-close" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                    <span class="sr-only" data-i18n="close">Close</span>
+                </button>
+            </div>
+
+            <div class="flex flex-col gap-5">
                 <!-- Απάλυνση Άκρων (Feather) -->
                 <div class="space-y-1.5">
                     <div class="flex justify-between text-xs">
@@ -234,71 +288,49 @@
                     <span class="text-xs text-slate-300 font-medium" data-i18n="autoTrim">Auto-trim transparent bounds</span>
                     <input type="checkbox" id="auto-trim" checked class="w-4 h-4 rounded accent-indigo-600 cursor-pointer">
                 </label>
-
-                <!-- Επιλογή Ολόκληρης της Εικόνας (μόνο Rectangle) -->
-                <button id="btn-select-all" type="button" disabled class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none text-slate-200 text-xs font-medium border border-studio-border flex items-center justify-center gap-2 transition active:scale-95">
-                    <i data-lucide="scan" class="w-3.5 h-3.5 text-indigo-400"></i>
-                    <span data-i18n="selectAll">Select all</span>
-                </button>
-
-                <!-- Κουμπί Εκτέλεσης Περικοπής -->
-                <button id="btn-crop" type="button" disabled class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 disabled:from-slate-800 disabled:to-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed text-white font-semibold text-sm shadow-lg shadow-indigo-600/20 transition flex items-center justify-center gap-2 active:scale-95">
-                    <i data-lucide="crop" class="w-4 h-4"></i>
-                    <span data-i18n="cropSelection">Crop Selection</span>
-                </button>
             </div>
 
-            <!-- Κάρτα Προεπισκόπησης Αποτελέσματος & Αποθήκευσης -->
-            <div id="result-card" class="bg-studio-panel border border-studio-border rounded-2xl p-5 shadow-xl flex flex-col gap-4 flex-1">
-                <div class="flex items-center justify-between">
-                    <h3 class="text-sm font-semibold text-white flex items-center gap-2">
-                        <i data-lucide="sparkles" class="w-4 h-4 text-emerald-400"></i>
-                        <span data-i18n="finalResult">Final Result</span>
-                    </h3>
-                    <span id="result-dimensions" class="text-[11px] font-mono text-slate-400"></span>
+            <div class="flex justify-end pt-1">
+                <button id="btn-settings-done" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition">
+                    <span data-i18n="close">Close</span>
+                </button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Modaler Save-Dialog -->
+    <dialog id="save-dialog" class="modal-panel" aria-labelledby="save-dialog-title">
+        <form id="save-form" class="p-5 flex flex-col gap-5">
+            <h2 id="save-dialog-title" class="text-base font-semibold text-white flex items-center gap-2">
+                <i data-lucide="folder-down" class="w-4 h-4 text-indigo-400"></i>
+                <span data-i18n="save">Save</span>
+            </h2>
+
+            <div class="space-y-4">
+                <div class="space-y-1.5">
+                    <label for="export-filename" class="text-xs text-slate-400 block" data-i18n="fileNameLabel">File name:</label>
+                    <input type="text" id="export-filename" value="cropped-image" autocomplete="off" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-studio-border text-sm text-slate-100 focus:outline-none focus:border-indigo-500 transition" placeholder="File name...">
                 </div>
-
-                <!-- Περιοχή Προεπισκόπησης -->
-                <div id="result-preview-box" class="flex-1 min-h-[200px] rounded-xl checkerboard border border-studio-border flex items-center justify-center p-4 overflow-hidden relative">
-                    <div id="result-placeholder" class="text-center text-slate-500 text-xs px-4">
-                        <i data-lucide="image" class="w-8 h-8 mx-auto mb-2 opacity-40"></i>
-                        <p data-i18n="resultPlaceholder">Your cropped image will appear here</p>
-                    </div>
-                    <img id="result-image" alt="Cropped image" class="hidden max-w-full max-h-[260px] object-contain rounded shadow-lg">
-                </div>
-
-                <!-- Επιλογές Ονόματος, Μορφής & Αποθήκευσης -->
-                <div id="export-controls" class="hidden space-y-3 pt-1">
-                    <!-- Όνομα Αρχείου & Μορφή (Format) -->
-                    <div class="grid grid-cols-3 gap-2">
-                        <div class="col-span-2 space-y-1">
-                            <label for="export-filename" class="text-[11px] text-slate-400 block" data-i18n="fileNameLabel">File name:</label>
-                            <input type="text" id="export-filename" value="cropped-image" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-studio-border text-xs text-slate-100 focus:outline-none focus:border-indigo-500 transition" placeholder="File name...">
-                        </div>
-                        <div class="space-y-1">
-                            <label for="export-format" class="text-[11px] text-slate-400 block" data-i18n="formatLabel">Format:</label>
-                            <select id="export-format" class="w-full px-2.5 py-2 rounded-xl bg-slate-900 border border-studio-border text-xs text-slate-100 focus:outline-none focus:border-indigo-500 transition cursor-pointer">
-                                <option value="image/png">PNG</option>
-                                <option value="image/jpeg">JPG</option>
-                                <option value="image/webp">WebP</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <!-- Κουμπί Αποθήκευσης στον Υπολογιστή -->
-                    <button id="btn-save-as" type="button" class="w-full py-3.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/25 transition active:scale-95">
-                        <i data-lucide="folder-down" class="w-4 h-4"></i>
-                        <span data-i18n="saveToComputer">Save to Computer</span>
-                    </button>
-
-                    <button id="btn-back-to-edit" type="button" class="w-full py-2 px-3 rounded-xl text-xs text-slate-400 hover:text-white hover:bg-slate-800/70 transition flex items-center justify-center gap-1.5">
-                        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-                        <span data-i18n="backToEdit">Back to editing</span>
-                    </button>
+                <div class="space-y-1.5">
+                    <label for="export-format" class="text-xs text-slate-400 block" data-i18n="formatLabel">Format:</label>
+                    <select id="export-format" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-studio-border text-sm text-slate-100 focus:outline-none focus:border-indigo-500 transition cursor-pointer">
+                        <option value="image/png">PNG</option>
+                        <option value="image/jpeg">JPG</option>
+                        <option value="image/webp">WebP</option>
+                    </select>
                 </div>
             </div>
-        </aside>
-    </main>
+
+            <div class="flex justify-end gap-2 pt-1">
+                <button id="btn-save-cancel" type="button" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-200 text-sm font-medium border border-studio-border transition">
+                    <span data-i18n="cancel">Cancel</span>
+                </button>
+                <button id="btn-save-confirm" type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed text-white text-sm font-semibold transition">
+                    <span data-i18n="ok">OK</span>
+                </button>
+            </div>
+        </form>
+    </dialog>
 
     <!-- Πλαίσιο Μηνυμάτων (Toast Notification) -->
     <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
@@ -332,7 +364,7 @@
                 hintPolygon: 'Click for corners • Click start point or double-click to close',
                 hintRectangle: 'Drag to select a rectangle • Drag handles to resize • Shift for square',
                 hintPanImage: 'Drag to move the image • Scroll wheel to zoom',
-                cropSettings: 'Crop Settings',
+                settings: 'Settings',
                 noSelection: 'No selection',
                 readyToCrop: 'Ready to crop',
                 drawingStatus: 'Drawing...',
@@ -341,8 +373,6 @@
                 autoTrim: 'Auto-trim transparent bounds',
                 selectAll: 'Select all',
                 cropSelection: 'Crop Selection',
-                finalResult: 'Final Result',
-                resultPlaceholder: 'Your cropped image will appear here',
                 exportBgLabel: 'Export Background:',
                 bgTransparent: 'Transparent',
                 bgWhite: 'White',
@@ -350,8 +380,10 @@
                 fileNameLabel: 'File name:',
                 fileNamePlaceholder: 'File name...',
                 formatLabel: 'Format:',
-                saveToComputer: 'Save to Computer',
-                backToEdit: 'Back to editing',
+                save: 'Save',
+                ok: 'OK',
+                cancel: 'Cancel',
+                close: 'Close',
                 invalidImage: 'Please select a valid image file.',
                 photoLoaded: 'Photo loaded! Draw the outline around your subject.',
                 zoomResetToast: 'Zoom reset to 100% and centered',
@@ -387,7 +419,7 @@
                 hintPolygon: 'Κάντε κλικ για γωνίες • Κάντε κλικ στο αρχικό σημείο ή διπλό κλικ για κλείσιμο',
                 hintRectangle: 'Σύρετε για ορθογώνια επιλογή • Σύρετε τις λαβές για αλλαγή μεγέθους • Shift για τετράγωνο',
                 hintPanImage: 'Σύρετε για μετακίνηση της εικόνας • Ροδέλα για ζουμ',
-                cropSettings: 'Ρυθμίσεις Περικοπής',
+                settings: 'Ρυθμίσεις',
                 noSelection: 'Καμία επιλογή',
                 readyToCrop: 'Έτοιμο για περικοπή',
                 drawingStatus: 'Σχεδίαση...',
@@ -396,8 +428,6 @@
                 autoTrim: 'Αυτόματη προσαρμογή ορίων (Trim)',
                 selectAll: 'Επιλογή όλης της εικόνας',
                 cropSelection: 'Περικοπή Επιλογής',
-                finalResult: 'Τελικό Αποτέλεσμα',
-                resultPlaceholder: 'Εδώ θα εμφανιστεί η περικομμένη εικόνα σας',
                 exportBgLabel: 'Φόντο Εξαγωγής:',
                 bgTransparent: 'Διαφανές',
                 bgWhite: 'Λευκό',
@@ -405,8 +435,10 @@
                 fileNameLabel: 'Όνομα αρχείου:',
                 fileNamePlaceholder: 'Όνομα αρχείου...',
                 formatLabel: 'Μορφή:',
-                saveToComputer: 'Αποθήκευση στον Υπολογιστή',
-                backToEdit: 'Επιστροφή στην επεξεργασία',
+                save: 'Αποθήκευση',
+                ok: 'OK',
+                cancel: 'Ακύρωση',
+                close: 'Κλείσιμο',
                 invalidImage: 'Παρακαλώ επιλέξτε ένα έγκυρο αρχείο εικόνας.',
                 photoLoaded: 'Η φωτογραφία φορτώθηκε! Σχεδιάστε το περίγραμμα.',
                 zoomResetToast: 'Επαναφορά ζουμ στο 100% και κεντράρισμα',
@@ -434,6 +466,9 @@
             originalExtension: '',
             originalSupportsTransparency: false,
             fileName: 'cropped-image',
+            exportFilename: 'cropped-image',
+            exportFormat: 'image/png',
+            isSaving: false,
             mode: 'rectangle',
             isDrawing: false,
             isClosed: false,
@@ -487,6 +522,10 @@
         const btnZoomReset = document.getElementById('btn-zoom-reset');
 
         const btnPanMode = document.getElementById('btn-pan-mode');
+        const settingsDialog = document.getElementById('settings-dialog');
+        const btnSettings = document.getElementById('btn-settings');
+        const btnSettingsClose = document.getElementById('btn-settings-close');
+        const btnSettingsDone = document.getElementById('btn-settings-done');
 
         const featherRange = document.getElementById('feather-range');
         const featherValue = document.getElementById('feather-value');
@@ -496,15 +535,14 @@
         const btnCrop = document.getElementById('btn-crop');
         const selectionStatus = document.getElementById('selection-status');
 
-        const resultPlaceholder = document.getElementById('result-placeholder');
-        const resultImage = document.getElementById('result-image');
-        const resultDimensions = document.getElementById('result-dimensions');
-        const exportControls = document.getElementById('export-controls');
         const bgOptionBtns = document.querySelectorAll('.bg-option-btn');
+        const saveDialog = document.getElementById('save-dialog');
+        const saveForm = document.getElementById('save-form');
         const exportFilenameInput = document.getElementById('export-filename');
         const exportFormatSelect = document.getElementById('export-format');
         const btnSaveAs = document.getElementById('btn-save-as');
-        const btnBackToEdit = document.getElementById('btn-back-to-edit');
+        const btnSaveCancel = document.getElementById('btn-save-cancel');
+        const btnSaveConfirm = document.getElementById('btn-save-confirm');
         const langButtons = document.querySelectorAll('.lang-btn');
 
         function getCurrentModeHint() {
@@ -578,16 +616,31 @@
 
         // --- Αποθήκευση στιγμιότυπου ιστορικού για αναίρεση ---
         const saveHistorySnapshot = () => {
-            if (!state) return;
             state.history.push({
                 points: state.points.map((p) => ({ x: p.x, y: p.y })),
-                isClosed: Boolean(state.isClosed),
-                croppedCanvas: state.croppedCanvas || null
+                isClosed: Boolean(state.isClosed)
             });
             if (state.history.length > 50) {
                 state.history.shift();
             }
         };
+
+        function updateSaveAvailability() {
+            const hasCrop = Boolean(state.croppedCanvas);
+            btnSaveAs.disabled = !hasCrop || state.isSaving;
+            btnSaveConfirm.disabled = !hasCrop || state.isSaving;
+            btnSaveCancel.disabled = state.isSaving;
+        }
+
+        function invalidateCroppedResult() {
+            state.croppedCanvas = null;
+            updateSaveAvailability();
+        }
+
+        function beginSelectionChange(recordHistory = true) {
+            if (recordHistory) saveHistorySnapshot();
+            invalidateCroppedResult();
+        }
 
         // --- Προσαρμογή διαστάσεων καμβά ---
         function resizeCanvas() {
@@ -680,8 +733,9 @@
             state.originalExtension = (file.name.split('.').pop() || '').toLowerCase();
             state.originalSupportsTransparency = TRANSPARENCY_CAPABLE_TYPES.has(originalType);
 
+            state.exportFormat = getPreferredExportFormat(originalType);
             if (exportFormatSelect) {
-                exportFormatSelect.value = getPreferredExportFormat(originalType);
+                exportFormatSelect.value = state.exportFormat;
             }
 
             const reader = new FileReader();
@@ -692,15 +746,15 @@
                     const defaultBase = state.lang === 'el' ? 'eikona' : 'cropped-image';
                     const suffix = state.lang === 'el' ? 'perikopi' : 'cropped';
                     state.fileName = file.name.replace(/\.[^/.]+$/, '') || defaultBase;
+                    state.exportFilename = `${state.fileName}-${suffix}`;
                     if (exportFilenameInput) {
-                        exportFilenameInput.value = `${state.fileName}-${suffix}`;
+                        exportFilenameInput.value = state.exportFilename;
                     }
                     state.history = [];
                     state.zoom = 1;
                     state.panOffset = { x: 0, y: 0 };
                     updateZoomUI();
                     resetSelection();
-                    resetResult();
 
                     dropzone.classList.add('hidden');
                     canvasWrapper.classList.remove('hidden');
@@ -828,7 +882,7 @@
             canvas.style.cursor = getIdleCursor();
 
             if (state.points.length > 0 || state.croppedCanvas) {
-                saveHistorySnapshot();
+                beginSelectionChange();
             }
             resetSelection();
         }
@@ -850,7 +904,7 @@
             if (state.mode !== 'rectangle' || !state.image) return;
             if (canvas.width === 0 || canvas.height === 0) return;
 
-            saveHistorySnapshot();
+            beginSelectionChange();
             state.points = rectToPoints({ x: 0, y: 0, w: canvas.width, h: canvas.height });
             state.hoverPoint = null;
             state.rectStart = null;
@@ -1005,14 +1059,14 @@
             const pt = getCanvasCoordinates(e.clientX, e.clientY);
 
             if (state.mode === 'freehand') {
-                saveHistorySnapshot();
+                beginSelectionChange();
                 state.isClosed = false;
                 state.isDrawing = true;
                 state.points = [pt];
                 updateSelectionUI();
             } else if (state.mode === 'polygon') {
                 if (state.isClosed) {
-                    saveHistorySnapshot();
+                    beginSelectionChange();
                     state.points = [pt];
                     state.isClosed = false;
                     updateSelectionUI();
@@ -1028,14 +1082,14 @@
                     }
                 }
 
-                saveHistorySnapshot();
+                beginSelectionChange();
                 state.points.push(pt);
                 updateSelectionUI();
             } else if (state.mode === 'rectangle') {
                 const hit = hitTestRect(pt);
                 if (hit === 'move') {
                     const r = getRectFromPoints();
-                    saveHistorySnapshot();
+                    beginSelectionChange();
                     state.rectAction = 'move';
                     state.rectOrigin = { x: r.x, y: r.y, w: r.w, h: r.h, pointerX: pt.x, pointerY: pt.y };
                     state.isDrawing = true;
@@ -1044,7 +1098,7 @@
                 }
                 if (hit) {
                     const r = getRectFromPoints();
-                    saveHistorySnapshot();
+                    beginSelectionChange();
                     state.rectAction = hit;
                     state.rectOrigin = { left: r.x, top: r.y, right: r.x + r.w, bottom: r.y + r.h };
                     state.isDrawing = true;
@@ -1052,7 +1106,7 @@
                     return;
                 }
 
-                saveHistorySnapshot();
+                beginSelectionChange();
                 state.rectAction = 'create';
                 state.rectStart = pt;
                 state.rectOrigin = null;
@@ -1212,7 +1266,7 @@
 
         function closePolygon(recordHistory = true) {
             if (state.points.length >= 3) {
-                if (recordHistory) saveHistorySnapshot();
+                beginSelectionChange(recordHistory);
                 state.isClosed = true;
                 state.hoverPoint = null;
                 updateSelectionUI();
@@ -1272,14 +1326,7 @@
                 state.rectAction = null;
                 state.rectStart = null;
                 state.rectOrigin = null;
-                if (prev.croppedCanvas !== state.croppedCanvas) {
-                    state.croppedCanvas = prev.croppedCanvas;
-                    if (state.croppedCanvas) {
-                        updateResultPreview();
-                    } else {
-                        resetResult();
-                    }
-                }
+                invalidateCroppedResult();
                 updateSelectionUI();
                 renderCanvas();
                 showToast(t('undoToast'));
@@ -1287,6 +1334,7 @@
             }
 
             if (state.points.length === 0) return;
+            invalidateCroppedResult();
             if (state.mode === 'polygon') {
                 state.isClosed = false;
                 state.points.pop();
@@ -1303,7 +1351,7 @@
 
         btnClear.addEventListener('click', () => {
             if (state.points.length > 0 || state.croppedCanvas) {
-                saveHistorySnapshot();
+                beginSelectionChange();
             }
             resetSelection();
             showToast(t('clearToast'));
@@ -1318,6 +1366,7 @@
             state.isDrawing = false;
             state.isClosed = false;
             canvas.style.cursor = getIdleCursor();
+            invalidateCroppedResult();
             updateSelectionUI();
         }
 
@@ -1347,10 +1396,14 @@
                 selectionStatus.textContent = t('noSelection');
                 selectionStatus.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700';
             }
+
+            updateSaveAvailability();
         }
 
         // --- Συντομεύσεις Πληκτρολογίου ---
         window.addEventListener('keydown', (e) => {
+            // Native Dialoge erhalten ihre eigenen Tastaturaktionen; der Editor bleibt dabei gesperrt.
+            if (settingsDialog.open || saveDialog.open) return;
             if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT')) {
                 return;
             }
@@ -1371,7 +1424,7 @@
                 btnCrop.click();
             } else if (e.key === 'Escape') {
                 if (state.points.length > 0) {
-                    saveHistorySnapshot();
+                    beginSelectionChange();
                     resetSelection();
                 }
             } else if ((e.key === '=' || e.key === '+') && state.image) {
@@ -1497,21 +1550,31 @@
             requestAnimationFrame(animate);
         }
 
+        // --- Modale Settings ---
+        btnSettings.addEventListener('click', () => {
+            updateModeOptions();
+            if (!settingsDialog.open) settingsDialog.showModal();
+        });
+        btnSettingsClose.addEventListener('click', () => settingsDialog.close());
+        btnSettingsDone.addEventListener('click', () => settingsDialog.close());
+
         // --- Ρυθμίσεις Περικοπής ---
         featherRange.addEventListener('input', (e) => {
             state.feather = parseInt(e.target.value, 10);
             featherValue.textContent = `${state.feather} px`;
+            invalidateCroppedResult();
         });
 
         autoTrimCheckbox.addEventListener('change', (e) => {
             state.autoTrim = e.target.checked;
+            invalidateCroppedResult();
         });
 
         // --- Εκτέλεση Περικοπής σε Πλήρη Ανάλυση ---
         btnCrop.addEventListener('click', () => {
             if (!state.image || !state.isClosed || state.points.length < 3) return;
 
-            saveHistorySnapshot();
+            beginSelectionChange();
 
             const ratioX = state.image.width / canvas.width;
             const ratioY = state.image.height / canvas.height;
@@ -1610,41 +1673,11 @@
             }
 
             state.croppedCanvas = finalCanvas;
-            updateResultPreview();
+            updateSaveAvailability();
             showToast(t('cropSuccess'), 'success');
         });
 
-        // --- Ενημέρωση Προεπισκόπησης & Επιλογής Φόντου ---
-        function updateResultPreview() {
-            if (!state.croppedCanvas) return;
-
-            const previewCanvas = document.createElement('canvas');
-            previewCanvas.width = state.croppedCanvas.width;
-            previewCanvas.height = state.croppedCanvas.height;
-            const pCtx = previewCanvas.getContext('2d');
-
-            if (state.exportBg !== 'transparent') {
-                pCtx.fillStyle = state.exportBg;
-                pCtx.fillRect(0, 0, previewCanvas.width, previewCanvas.height);
-            }
-            pCtx.drawImage(state.croppedCanvas, 0, 0);
-
-            resultImage.src = previewCanvas.toDataURL('image/png');
-            resultImage.classList.remove('hidden');
-            resultPlaceholder.classList.add('hidden');
-            exportControls.classList.remove('hidden');
-            resultDimensions.textContent = `${state.croppedCanvas.width} × ${state.croppedCanvas.height} px`;
-        }
-
-        function resetResult() {
-            state.croppedCanvas = null;
-            resultImage.src = '';
-            resultImage.classList.add('hidden');
-            resultPlaceholder.classList.remove('hidden');
-            exportControls.classList.add('hidden');
-            resultDimensions.textContent = '';
-        }
-
+        // --- Επιλογή Φόντου ---
         bgOptionBtns.forEach((btn) => {
             btn.addEventListener('click', () => {
                 bgOptionBtns.forEach((b) => {
@@ -1655,7 +1688,6 @@
                 btn.classList.remove('border-studio-border', 'bg-slate-800/60', 'text-slate-300');
 
                 state.exportBg = btn.dataset.bg;
-                updateResultPreview();
             });
         });
 
@@ -1691,14 +1723,14 @@
         }
 
         async function saveImageToComputer() {
-            if (!state.croppedCanvas) return;
+            if (!state.croppedCanvas) return false;
 
-            const mimeType = exportFormatSelect.value;
+            const mimeType = state.exportFormat;
 
             // Sicherheitsfrage: JPG kennt keine Transparenz, obwohl das Original sie haben könnte.
             if (mimeType === 'image/jpeg' && state.originalSupportsTransparency) {
                 if (!window.confirm(t('jpgTransparencyWarning'))) {
-                    return;
+                    return false;
                 }
             }
 
@@ -1708,49 +1740,89 @@
                 'image/webp': 'webp'
             };
             const ext = extMap[mimeType] || 'png';
-            const rawName = (exportFilenameInput.value || `${state.fileName}-cropped`).trim();
+            const rawName = (state.exportFilename || `${state.fileName}-cropped`).trim();
             const cleanBaseName = rawName.replace(/\.(png|jpg|jpeg|webp)$/i, '') || 'cropped-image';
             const fullFileName = `${cleanBaseName}.${ext}`;
 
             const finalCanvas = buildFinalExportCanvas(mimeType);
+            const blob = await new Promise((resolve) => {
+                finalCanvas.toBlob(resolve, mimeType, 0.95);
+            });
 
-            finalCanvas.toBlob(async (blob) => {
-                if (!blob) {
-                    showToast(t('exportError'), 'error');
-                    return;
-                }
+            if (!blob) {
+                showToast(t('exportError'), 'error');
+                return false;
+            }
 
-                if ('showSaveFilePicker' in window) {
-                    try {
-                        const fileHandle = await window.showSaveFilePicker({
-                            suggestedName: fullFileName,
-                            types: [{
-                                description: `${ext.toUpperCase()}`,
-                                accept: { [mimeType]: [`.${ext}`] }
-                            }]
-                        });
-                        const writable = await fileHandle.createWritable();
-                        await writable.write(blob);
-                        await writable.close();
-                        showToast(t('savedAsSuccess', fileHandle.name), 'success');
-                        return;
-                    } catch (err) {
-                        if (err.name === 'AbortError') {
-                            return;
-                        }
+            if ('showSaveFilePicker' in window) {
+                try {
+                    const fileHandle = await window.showSaveFilePicker({
+                        suggestedName: fullFileName,
+                        types: [{
+                            description: `${ext.toUpperCase()}`,
+                            accept: { [mimeType]: [`.${ext}`] }
+                        }]
+                    });
+                    const writable = await fileHandle.createWritable();
+                    await writable.write(blob);
+                    await writable.close();
+                    showToast(t('savedAsSuccess', fileHandle.name), 'success');
+                    return true;
+                } catch (err) {
+                    if (err.name === 'AbortError') {
+                        return false;
                     }
                 }
+            }
 
-                triggerFallbackDownload(blob, fullFileName);
-            }, mimeType, 0.95);
+            triggerFallbackDownload(blob, fullFileName);
+            return true;
         }
 
-        btnSaveAs.addEventListener('click', () => saveImageToComputer());
+        function restoreSaveDialogFields() {
+            exportFilenameInput.value = state.exportFilename;
+            exportFormatSelect.value = state.exportFormat;
+        }
 
-        btnBackToEdit.addEventListener('click', () => {
-            resetResult();
-            resizeCanvas();
+        btnSaveAs.addEventListener('click', () => {
+            if (!state.croppedCanvas || state.isSaving || saveDialog.open) return;
+            restoreSaveDialogFields();
+            saveDialog.showModal();
+            exportFilenameInput.focus();
+            exportFilenameInput.select();
         });
+
+        saveForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!state.croppedCanvas || state.isSaving) return;
+
+            state.exportFilename = exportFilenameInput.value;
+            state.exportFormat = exportFormatSelect.value;
+            state.isSaving = true;
+            updateSaveAvailability();
+
+            try {
+                const saved = await saveImageToComputer();
+                if (saved) saveDialog.close();
+            } catch (err) {
+                console.error('Image export failed:', err);
+                showToast(t('exportError'), 'error');
+            } finally {
+                state.isSaving = false;
+                updateSaveAvailability();
+            }
+        });
+
+        btnSaveCancel.addEventListener('click', () => {
+            if (!state.isSaving) saveDialog.close();
+        });
+
+        saveDialog.addEventListener('cancel', (e) => {
+            if (state.isSaving) e.preventDefault();
+        });
+
+        // Nicht bestätigte Dateinamen- und Formatänderungen werden verworfen.
+        saveDialog.addEventListener('close', restoreSaveDialogFields);
 
         window.addEventListener('resize', () => {
             if (state.image) {

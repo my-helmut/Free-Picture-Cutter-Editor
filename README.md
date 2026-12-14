@@ -1,6 +1,6 @@
 ﻿# Free Picture Cutter Editor
 
-A freehand image cropping editor that runs entirely in the browser. Draw a selection around the part of an image you want to keep, crop it, preview the result, and export it locally — no uploads and no server.
+A freehand image cropping editor that runs entirely in the browser. Draw a selection around the part of an image you want to keep, crop it, and export it locally — no uploads and no server.
 
 ## Features
 
@@ -19,21 +19,22 @@ A freehand image cropping editor that runs entirely in the browser. Draw a selec
 
 ### Crop settings
 
+- **Settings** opens a modal with all crop and export settings; changes take effect immediately.
 - **Edge feathering** — soften the edges from 0 to 20 px.
 - **Auto-trim transparent bounds** — available in Freehand and Polygon modes, enabled by default.
-- **Select all** — available in Rectangle mode; selects the whole image without cropping immediately.
-- **Export background** — Transparent, White or Black. Always visible and applied to both the preview and the exported file.
+- **Export background** — Transparent, White or Black. Applied when the cropped image is exported.
 
-### Preview & export
+### Export
 
-- Final result preview including the pixel dimensions of the crop.
-- Editable file name and choice of export format: **PNG**, **JPG** or **WebP**.
+- **Crop Selection** creates the full-resolution crop and enables **Save**.
+- Changing the selection, feathering, auto-trim, or the drawing mode invalidates the previous crop. Crop again before saving; zooming and panning do not invalidate it.
+- **Save** opens a modal with an editable file name and a choice of export format: **PNG**, **JPG** or **WebP**. **OK** starts the export, while **Cancel** closes the dialog without saving and discards unconfirmed edits.
 - The export format is preselected based on the original image:
   - JPG → JPG
   - PNG → PNG
   - WebP → WebP
   - Other formats (e.g. SVG, GIF, BMP, AVIF) → PNG to preserve transparency.
-- **Save to Computer** opens the browser's native Save As dialog when supported. Browsers without the File System Access API fall back to a normal download into the Downloads folder.
+- **OK** opens the browser's native Save As dialog when supported. Browsers without the File System Access API fall back to a normal download into the Downloads folder. Cancelling either dialog does not export a file.
 - If the original image can contain transparency (e.g. PNG, WebP, SVG, GIF) and JPG is selected for export, a confirmation warns that transparent areas will be filled with white or the selected background color.
 - English and Greek user interface.
 
@@ -44,8 +45,9 @@ No build step or installation is required:
 1. Open `index.html` in a modern browser.
 2. Drag and drop an image onto the drop zone, or click **Choose File**.
 3. Pick a selection mode and draw around the area you want to keep.
-4. Adjust the crop settings and click **Crop Selection**.
-5. Check the preview, choose the file name and format, then click **Save to Computer**.
+4. Open **Settings** to adjust feathering, the export background, or auto-trim.
+5. Click **Crop Selection**, then **Save**.
+6. Choose the file name and format in the Save dialog and click **OK**, or use **Cancel** to return without exporting.
 
 The page loads Tailwind CSS, the Inter font and Lucide icons from CDNs, so an internet connection is needed for the full styling and icons.
 
