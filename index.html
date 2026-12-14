@@ -134,6 +134,9 @@
                             EL
                         </button>
                     </div>
+                    <button id="btn-info" type="button" data-i18n-tooltip="info" title="About this project" aria-label="About this project" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-indigo-600/30 text-indigo-400 hover:text-indigo-300 border border-studio-border hover:border-indigo-500/50 transition flex items-center justify-center shadow-sm active:scale-95">
+                        <i data-lucide="info" class="w-5 h-5"></i>
+                    </button>
                 </div>
             </div>
 
@@ -289,6 +292,48 @@
         </div>
     </dialog>
 
+    <!-- Modale Projektinformationen -->
+    <dialog id="info-dialog" class="modal-panel" aria-labelledby="info-dialog-title">
+        <div class="p-5 flex flex-col gap-5">
+            <div class="flex items-center justify-between gap-4">
+                <h2 id="info-dialog-title" class="text-base font-semibold text-white flex items-center gap-2">
+                    <i data-lucide="info" class="w-4 h-4 text-indigo-400"></i>
+                    <span data-i18n="info">About this project</span>
+                </h2>
+                <button id="btn-info-close" type="button" data-i18n-tooltip="close" title="Close" aria-label="Close" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="flex flex-col gap-4">
+                <a id="project-repo-link" href="https://github.com/my-helmut/Free-Picture-Cutter-Editor" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3 rounded-xl bg-slate-900/70 border border-studio-border hover:border-indigo-500/60 hover:bg-indigo-500/10 transition group">
+                    <i data-lucide="github" class="w-5 h-5 text-indigo-400 shrink-0"></i>
+                    <span class="min-w-0">
+                        <span class="block text-sm font-medium text-slate-200 group-hover:text-white" data-i18n="projectRepository">Project repository</span>
+                        <span class="block text-[11px] text-slate-400 break-all">my-helmut/Free-Picture-Cutter-Editor</span>
+                    </span>
+                    <i data-lucide="external-link" class="w-4 h-4 ml-auto text-slate-500 shrink-0"></i>
+                </a>
+
+                <div class="rounded-xl bg-slate-900/60 border border-studio-border p-4 space-y-3">
+                    <p class="text-sm text-slate-300 leading-relaxed" data-i18n="originalThanks">Thank you to billys149, the original author, for creating the original project.</p>
+                    <a id="original-repo-link" href="https://github.com/billys149/Free-Picture-Cutter-Editor" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm text-indigo-400 hover:text-indigo-300 font-medium transition">
+                        <i data-lucide="github" class="w-4 h-4"></i>
+                        <span data-i18n="originalRepository">Original repository</span>
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    </a>
+                    <p class="text-xs text-slate-400 leading-relaxed" data-i18n="originalReadme">A README is also available in the original repository.</p>
+                </div>
+            </div>
+
+            <div class="flex justify-end pt-1">
+                <button id="btn-info-done" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition">
+                    <span data-i18n="close">Close</span>
+                </button>
+            </div>
+        </div>
+    </dialog>
+
     <!-- Modaler Save-Dialog -->
     <dialog id="save-dialog" class="modal-panel" aria-labelledby="save-dialog-title">
         <form id="save-form" class="p-5 flex flex-col gap-5">
@@ -375,6 +420,11 @@
                 ok: 'OK',
                 cancel: 'Cancel',
                 close: 'Close',
+                info: 'About this project',
+                projectRepository: 'Project repository',
+                originalThanks: 'Thank you to billys149, the original author, for creating the original project.',
+                originalRepository: 'Original repository',
+                originalReadme: 'A README is also available in the original repository.',
                 invalidImage: 'Please select a valid image file.',
                 photoLoaded: 'Photo loaded! Draw the outline around your subject.',
                 zoomOut: 'Zoom out',
@@ -433,6 +483,11 @@
                 ok: 'OK',
                 cancel: 'Abbrechen',
                 close: 'Schließen',
+                info: 'Über dieses Projekt',
+                projectRepository: 'Projekt-Repository',
+                originalThanks: 'Vielen Dank an den Originalautor billys149 für die Erstellung des ursprünglichen Projekts.',
+                originalRepository: 'Original-Repository',
+                originalReadme: 'Im Original-Repository liegt ebenfalls eine README bereit.',
                 invalidImage: 'Bitte wählen Sie eine gültige Bilddatei aus.',
                 photoLoaded: 'Foto geladen! Zeichnen Sie den Umriss um Ihr Motiv.',
                 zoomOut: 'Verkleinern',
@@ -491,6 +546,11 @@
                 ok: 'OK',
                 cancel: 'Ακύρωση',
                 close: 'Κλείσιμο',
+                info: 'Σχετικά με το έργο',
+                projectRepository: 'Αποθετήριο έργου',
+                originalThanks: 'Ευχαριστούμε τον δημιουργό billys149 για το αρχικό έργο.',
+                originalRepository: 'Αρχικό αποθετήριο',
+                originalReadme: 'Στο αρχικό αποθετήριο διατίθεται επίσης ένα README.',
                 invalidImage: 'Παρακαλώ επιλέξτε ένα έγκυρο αρχείο εικόνας.',
                 photoLoaded: 'Η φωτογραφία φορτώθηκε! Σχεδιάστε το περίγραμμα.',
                 zoomOut: 'Σμίκρυνση',
@@ -583,6 +643,10 @@
         const btnSettings = document.getElementById('btn-settings');
         const btnSettingsClose = document.getElementById('btn-settings-close');
         const btnSettingsDone = document.getElementById('btn-settings-done');
+        const infoDialog = document.getElementById('info-dialog');
+        const btnInfo = document.getElementById('btn-info');
+        const btnInfoClose = document.getElementById('btn-info-close');
+        const btnInfoDone = document.getElementById('btn-info-done');
 
         const straightenRange = document.getElementById('straighten-range');
         const straightenValue = document.getElementById('straighten-value');
@@ -1463,7 +1527,7 @@
         // --- Συντομεύσεις Πληκτρολογίου ---
         window.addEventListener('keydown', (e) => {
             // Native Dialoge erhalten ihre eigenen Tastaturaktionen; der Editor bleibt dabei gesperrt.
-            if (settingsDialog.open || saveDialog.open) return;
+            if (settingsDialog.open || saveDialog.open || infoDialog.open) return;
             if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT')) {
                 return;
             }
@@ -1609,6 +1673,13 @@
             renderCanvas();
             requestAnimationFrame(animate);
         }
+
+        // --- Modale Projektinformationen ---
+        btnInfo.addEventListener('click', () => {
+            if (!infoDialog.open) infoDialog.showModal();
+        });
+        btnInfoClose.addEventListener('click', () => infoDialog.close());
+        btnInfoDone.addEventListener('click', () => infoDialog.close());
 
         // --- Modale Settings ---
         btnSettings.addEventListener('click', () => {
