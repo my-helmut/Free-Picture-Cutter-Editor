@@ -156,23 +156,33 @@
                     </button>
                 </div>
 
-                <!-- Ενσωματωμένη Μπάρα Ζουμ στην Εργαλειοθήκη -->
-                <div id="zoom-bar" class="hidden items-center gap-1.5 bg-slate-950 px-2.5 py-1 rounded-xl border border-studio-border">
-                    <button id="btn-zoom-out" type="button" class="p-1 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white transition" title="Zoom Out (-)">
-                        <i data-lucide="zoom-out" class="w-3.5 h-3.5"></i>
-                    </button>
-                    <input type="range" id="zoom-slider" min="25" max="400" step="5" value="100" class="w-20 sm:w-28 accent-indigo-500 cursor-pointer h-1.5 bg-slate-800 rounded-lg">
-                    <button id="btn-zoom-in" type="button" class="p-1 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white transition" title="Zoom In (+)">
-                        <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
-                    </button>
-                    <span id="zoom-label" class="text-[11px] font-mono font-semibold text-indigo-300 min-w-[40px] text-center select-none">100%</span>
-                    <button id="btn-zoom-reset" type="button" class="px-1.5 py-0.5 rounded-md bg-slate-800/80 hover:bg-slate-700 text-[10px] font-medium text-slate-300 hover:text-white transition" title="Reset to 100%">
-                        100%
-                    </button>
+                <!-- Zentrierte Regler für Straighten und Zoom -->
+                <div id="image-adjustments" class="order-3 lg:order-2 flex flex-1 basis-full lg:basis-auto min-w-0 flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-6">
+                    <!-- Straighten links neben Zoom -->
+                    <div id="straighten-bar" class="flex w-full sm:w-64 shrink-0 items-center gap-1.5 bg-slate-950 px-2.5 py-1 rounded-xl border border-studio-border">
+                        <label for="straighten-range" class="text-[11px] text-slate-300 font-medium whitespace-nowrap" data-i18n="straighten">Straighten</label>
+                        <input type="range" id="straighten-range" min="-45" max="45" step="1" value="0" class="flex-1 min-w-0 accent-indigo-500 cursor-pointer h-1.5 bg-slate-800 rounded-lg">
+                        <span id="straighten-value" class="text-[11px] font-mono font-semibold text-indigo-300 min-w-[36px] text-center select-none">0°</span>
+                    </div>
+
+                    <!-- Ενσωματωμένη Μπάρα Ζουμ στην Εργαλειοθήκη -->
+                    <div id="zoom-bar" class="hidden w-full sm:w-64 shrink-0 items-center gap-1.5 bg-slate-950 px-2.5 py-1 rounded-xl border border-studio-border">
+                        <button id="btn-zoom-out" type="button" class="p-1 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white transition" title="Zoom Out (-)">
+                            <i data-lucide="zoom-out" class="w-3.5 h-3.5"></i>
+                        </button>
+                        <input type="range" id="zoom-slider" min="25" max="400" step="5" value="100" class="flex-1 min-w-0 accent-indigo-500 cursor-pointer h-1.5 bg-slate-800 rounded-lg">
+                        <button id="btn-zoom-in" type="button" class="p-1 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white transition" title="Zoom In (+)">
+                            <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
+                        </button>
+                        <span id="zoom-label" class="text-[11px] font-mono font-semibold text-indigo-300 min-w-[40px] text-center select-none">100%</span>
+                        <button id="btn-zoom-reset" type="button" class="px-1.5 py-0.5 rounded-md bg-slate-800/80 hover:bg-slate-700 text-[10px] font-medium text-slate-300 hover:text-white transition" title="Reset to 100%">
+                            100%
+                        </button>
+                    </div>
                 </div>
 
                 <!-- Ενέργειες Σχεδίου -->
-                <div class="flex flex-wrap items-center gap-2">
+                <div class="order-2 lg:order-3 flex flex-wrap items-center gap-2">
                     <span id="selection-status" class="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700" data-i18n="noSelection">
                         No selection
                     </span>
@@ -243,19 +253,6 @@
             </div>
 
             <div class="flex flex-col gap-5">
-                <!-- Bild vor dem Zuschneiden ausrichten -->
-                <div class="space-y-1.5">
-                    <div class="flex justify-between text-xs">
-                        <label for="straighten-range" class="text-slate-300 font-medium" data-i18n="straighten">Straighten</label>
-                        <span id="straighten-value" class="text-indigo-400 font-mono">0°</span>
-                    </div>
-                    <input type="range" id="straighten-range" min="-45" max="45" step="1" value="0" class="w-full accent-indigo-500 cursor-pointer h-1.5 bg-slate-800 rounded-lg">
-                    <div class="flex justify-between text-[10px] text-slate-500 font-mono">
-                        <span>-45°</span>
-                        <span>+45°</span>
-                    </div>
-                </div>
-
                 <!-- Απάλυνση Άκρων (Feather) -->
                 <div class="space-y-1.5">
                     <div class="flex justify-between text-xs">
