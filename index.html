@@ -154,21 +154,22 @@
                 <!-- Zentrierte Regler für Straighten und Zoom -->
                 <div id="image-adjustments" class="order-3 lg:order-2 flex flex-1 basis-full lg:basis-auto min-w-0 flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-6">
                     <!-- Straighten links neben Zoom -->
-                    <div id="straighten-bar" class="flex w-full sm:w-64 shrink-0 items-center gap-1.5 bg-slate-950 px-2.5 py-1 rounded-xl border border-studio-border">
-                        <i data-lucide="rotate-cw-square" class="w-3.5 h-3.5 text-indigo-400 shrink-0"></i>
-                        <label for="straighten-range" class="text-[11px] text-slate-300 font-medium whitespace-nowrap" data-i18n="straighten">Straighten</label>
-                        <input type="range" id="straighten-range" min="-45" max="45" step="1" value="0" class="flex-1 min-w-0 accent-indigo-500 cursor-pointer h-1.5 bg-slate-800 rounded-lg">
+                    <div id="straighten-bar" role="group" data-i18n-tooltip="straightenKeyboard" title="Straighten: click the icon, then use Left/Right arrows for 1° steps" aria-label="Straighten: click the icon, then use Left/Right arrows for 1° steps" class="flex w-full sm:w-56 shrink-0 items-center gap-1.5 bg-slate-950 px-2.5 py-1 rounded-xl border border-studio-border transition focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-500/30">
+                        <button id="btn-straighten-focus" type="button" data-i18n-tooltip="straightenKeyboard" title="Straighten: click the icon, then use Left/Right arrows for 1° steps" aria-label="Straighten: click the icon, then use Left/Right arrows for 1° steps" class="p-1 rounded-lg text-indigo-400 hover:text-indigo-300 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/60">
+                            <i data-lucide="rotate-cw-square" class="w-4 h-4 shrink-0"></i>
+                        </button>
+                        <input type="range" id="straighten-range" min="-45" max="45" step="1" value="0" data-i18n-tooltip="straightenKeyboard" title="Straighten: click the icon, then use Left/Right arrows for 1° steps" aria-label="Straighten: click the icon, then use Left/Right arrows for 1° steps" aria-keyshortcuts="ArrowLeft ArrowRight" class="flex-1 min-w-0 accent-indigo-500 cursor-pointer h-1.5 bg-slate-800 rounded-lg">
                         <span id="straighten-value" class="text-[11px] font-mono font-semibold text-indigo-300 min-w-[36px] text-center select-none">0°</span>
                     </div>
 
                     <!-- Ενσωματωμένη Μπάρα Ζουμ στην Εργαλειοθήκη -->
-                    <div id="zoom-bar" class="hidden w-full sm:w-64 shrink-0 items-center gap-1.5 bg-slate-950 px-2.5 py-1 rounded-xl border border-studio-border">
+                    <div id="zoom-bar" class="hidden w-full sm:w-56 shrink-0 items-center gap-1.5 bg-slate-950 px-2.5 py-1 rounded-xl border border-studio-border">
                         <button id="btn-zoom-out" type="button" data-i18n-tooltip="zoomOut" class="p-1 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white transition" title="Zoom out" aria-label="Zoom out">
-                            <i data-lucide="zoom-out" class="w-3.5 h-3.5"></i>
+                            <i data-lucide="zoom-out" class="w-4 h-4"></i>
                         </button>
                         <input type="range" id="zoom-slider" min="25" max="400" step="5" value="100" class="flex-1 min-w-0 accent-indigo-500 cursor-pointer h-1.5 bg-slate-800 rounded-lg">
                         <button id="btn-zoom-in" type="button" data-i18n-tooltip="zoomIn" class="p-1 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white transition" title="Zoom in" aria-label="Zoom in">
-                            <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
+                            <i data-lucide="zoom-in" class="w-4 h-4"></i>
                         </button>
                         <span id="zoom-label" class="text-[11px] font-mono font-semibold text-indigo-300 min-w-[40px] text-center select-none">100%</span>
                         <button id="btn-zoom-reset" type="button" data-i18n-tooltip="zoomReset" class="px-1.5 py-0.5 rounded-md bg-slate-800/80 hover:bg-slate-700 text-[10px] font-medium text-slate-300 hover:text-white transition" title="Reset zoom to 100%" aria-label="Reset zoom to 100%">
@@ -358,7 +359,7 @@
                 readyToCrop: 'Ready to crop',
                 drawingStatus: 'Drawing...',
                 pointsCount: (n) => `${n} points`,
-                straighten: 'Straighten',
+                straightenKeyboard: 'Straighten: click the icon, then use Left/Right arrows for 1° steps',
                 feather: 'Edge feathering',
                 autoTrim: 'Auto-trim transparent bounds',
                 selectAll: 'Select all',
@@ -416,7 +417,7 @@
                 readyToCrop: 'Bereit zum Zuschneiden',
                 drawingStatus: 'Zeichnen...',
                 pointsCount: (n) => `${n} Punkte`,
-                straighten: 'Ausrichten',
+                straightenKeyboard: 'Ausrichten: Icon anklicken, dann Pfeil links/rechts für 1°-Schritte',
                 feather: 'Kanten weichzeichnen',
                 autoTrim: 'Transparente Ränder automatisch zuschneiden',
                 selectAll: 'Alles auswählen',
@@ -474,7 +475,7 @@
                 readyToCrop: 'Έτοιμο για περικοπή',
                 drawingStatus: 'Σχεδίαση...',
                 pointsCount: (n) => `${n} σημεία`,
-                straighten: 'Ευθυγράμμιση',
+                straightenKeyboard: 'Ευθυγράμμιση: κάντε κλικ στο εικονίδιο και χρησιμοποιήστε τα βέλη αριστερά/δεξιά για βήματα 1°',
                 feather: 'Απάλυνση άκρων (Feather)',
                 autoTrim: 'Αυτόματη προσαρμογή ορίων (Trim)',
                 selectAll: 'Επιλογή όλης της εικόνας',
@@ -584,6 +585,7 @@
 
         const straightenRange = document.getElementById('straighten-range');
         const straightenValue = document.getElementById('straighten-value');
+        const btnStraightenFocus = document.getElementById('btn-straighten-focus');
         const featherRange = document.getElementById('feather-range');
         const featherValue = document.getElementById('feather-value');
         const autoTrimCheckbox = document.getElementById('auto-trim');
@@ -1616,6 +1618,10 @@
         btnSettingsDone.addEventListener('click', () => settingsDialog.close());
 
         // --- Bild ausrichten ---
+        btnStraightenFocus.addEventListener('click', () => {
+            straightenRange.focus({ preventScroll: true });
+        });
+
         function updateStraightenUI() {
             straightenRange.value = String(state.straighten);
             const sign = state.straighten > 0 ? '+' : '';
