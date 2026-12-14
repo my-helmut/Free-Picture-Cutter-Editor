@@ -20,6 +20,7 @@ A freehand image cropping editor that runs entirely in the browser. Draw a selec
 ### Crop settings
 
 - **Settings** opens a modal with all crop and export settings; changes take effect immediately.
+- **Straighten** — rotate the image from **−45° to +45°** in one-degree steps before cropping. Rotation always uses the original image to avoid repeated resampling; changing the angle resets the current selection and undo history.
 - **Edge feathering** — soften the edges from 0 to 20 px.
 - **Auto-trim transparent bounds** — available in Freehand and Polygon modes, enabled by default.
 - **Export background** — Transparent, White or Black. Applied when the cropped image is exported.

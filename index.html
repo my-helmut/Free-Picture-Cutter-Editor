@@ -243,6 +243,19 @@
             </div>
 
             <div class="flex flex-col gap-5">
+                <!-- Bild vor dem Zuschneiden ausrichten -->
+                <div class="space-y-1.5">
+                    <div class="flex justify-between text-xs">
+                        <label for="straighten-range" class="text-slate-300 font-medium" data-i18n="straighten">Straighten</label>
+                        <span id="straighten-value" class="text-indigo-400 font-mono">0°</span>
+                    </div>
+                    <input type="range" id="straighten-range" min="-45" max="45" step="1" value="0" class="w-full accent-indigo-500 cursor-pointer h-1.5 bg-slate-800 rounded-lg">
+                    <div class="flex justify-between text-[10px] text-slate-500 font-mono">
+                        <span>-45°</span>
+                        <span>+45°</span>
+                    </div>
+                </div>
+
                 <!-- Απάλυνση Άκρων (Feather) -->
                 <div class="space-y-1.5">
                     <div class="flex justify-between text-xs">
@@ -357,6 +370,7 @@
                 readyToCrop: 'Ready to crop',
                 drawingStatus: 'Drawing...',
                 pointsCount: (n) => `${n} points`,
+                straighten: 'Straighten',
                 feather: 'Edge feathering',
                 autoTrim: 'Auto-trim transparent bounds',
                 selectAll: 'Select all',
@@ -411,6 +425,7 @@
                 readyToCrop: 'Bereit zum Zuschneiden',
                 drawingStatus: 'Zeichnen...',
                 pointsCount: (n) => `${n} Punkte`,
+                straighten: 'Ausrichten',
                 feather: 'Kanten weichzeichnen',
                 autoTrim: 'Transparente Ränder automatisch zuschneiden',
                 selectAll: 'Alles auswählen',
@@ -465,6 +480,7 @@
                 readyToCrop: 'Έτοιμο για περικοπή',
                 drawingStatus: 'Σχεδίαση...',
                 pointsCount: (n) => `${n} σημεία`,
+                straighten: 'Ευθυγράμμιση',
                 feather: 'Απάλυνση άκρων (Feather)',
                 autoTrim: 'Αυτόματη προσαρμογή ορίων (Trim)',
                 selectAll: 'Επιλογή όλης της εικόνας',
@@ -502,6 +518,8 @@
         const state = {
             lang: 'en',
             image: null,
+            sourceImage: null,
+            straighten: 0,
             originalType: '',
             originalExtension: '',
             originalSupportsTransparency: false,
@@ -567,6 +585,8 @@
         const btnSettingsClose = document.getElementById('btn-settings-close');
         const btnSettingsDone = document.getElementById('btn-settings-done');
 
+        const straightenRange = document.getElementById('straighten-range');
+        const straightenValue = document.getElementById('straighten-value');
         const featherRange = document.getElementById('feather-range');
         const featherValue = document.getElementById('feather-value');
         const autoTrimCheckbox = document.getElementById('auto-trim');
@@ -778,7 +798,10 @@
             reader.onload = (event) => {
                 const img = new Image();
                 img.onload = () => {
+                    state.sourceImage = img;
                     state.image = img;
+                    state.straighten = 0;
+                    updateStraightenUI();
                     const defaultBase = state.lang === 'el' ? 'eikona' : 'cropped-image';
                     const suffix = state.lang === 'el' ? 'perikopi' : 'cropped';
                     state.fileName = file.name.replace(/\.[^/.]+$/, '') || defaultBase;
@@ -1586,6 +1609,60 @@
         });
         btnSettingsClose.addEventListener('click', () => settingsDialog.close());
         btnSettingsDone.addEventListener('click', () => settingsDialog.close());
+
+        // --- Bild ausrichten ---
+        function updateStraightenUI() {
+            straightenRange.value = String(state.straighten);
+            const sign = state.straighten > 0 ? '+' : '';
+            straightenValue.textContent = `${sign}${state.straighten}°`;
+        }
+
+        function applyStraighten() {
+            if (!state.sourceImage) return;
+
+            const source = state.sourceImage;
+            const angle = state.straighten;
+
+            if (angle === 0) {
+                state.image = source;
+            } else {
+                const radians = angle * Math.PI / 180;
+                const cos = Math.abs(Math.cos(radians));
+                const sin = Math.abs(Math.sin(radians));
+                const rotatedCanvas = document.createElement('canvas');
+                rotatedCanvas.width = Math.max(1, Math.ceil(source.width * cos + source.height * sin));
+                rotatedCanvas.height = Math.max(1, Math.ceil(source.width * sin + source.height * cos));
+                const rotatedCtx = rotatedCanvas.getContext('2d');
+                rotatedCtx.imageSmoothingEnabled = true;
+                rotatedCtx.imageSmoothingQuality = 'high';
+                rotatedCtx.translate(rotatedCanvas.width / 2, rotatedCanvas.height / 2);
+                rotatedCtx.rotate(radians);
+                rotatedCtx.drawImage(source, -source.width / 2, -source.height / 2);
+                state.image = rotatedCanvas;
+            }
+
+            // Auswahl und History beziehen sich auf das vorherige Koordinatensystem.
+            state.history = [];
+            state.isPanning = false;
+            state.zoom = 1;
+            state.panOffset = { x: 0, y: 0 };
+            resetSelection();
+            resizeCanvas();
+            updateZoomUI();
+        }
+
+        let straightenFrame = null;
+        straightenRange.addEventListener('input', (e) => {
+            const parsedAngle = parseInt(e.target.value, 10) || 0;
+            state.straighten = Math.max(-45, Math.min(45, parsedAngle));
+            updateStraightenUI();
+
+            if (straightenFrame !== null) cancelAnimationFrame(straightenFrame);
+            straightenFrame = requestAnimationFrame(() => {
+                straightenFrame = null;
+                applyStraighten();
+            });
+        });
 
         // --- Ρυθμίσεις Περικοπής ---
         featherRange.addEventListener('input', (e) => {
