@@ -114,13 +114,11 @@
                 <!-- Hauptaktionen: New Photo links neben Sprachauswahl -->
                 <div class="order-2 lg:order-3 flex items-center gap-2 ml-auto shrink-0">
                     <input type="file" id="file-input" accept="image/*" class="hidden">
-                    <button id="btn-upload-header" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-medium border border-studio-border transition flex items-center gap-2 shadow-sm active:scale-95">
-                        <i data-lucide="image-plus" class="w-4 h-4 text-indigo-400"></i>
-                        <span data-i18n="newPhoto">New Photo</span>
+                    <button id="btn-upload-header" type="button" data-i18n-tooltip="newPhoto" title="New Photo" aria-label="New Photo" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-medium border border-studio-border transition flex items-center justify-center shadow-sm active:scale-95">
+                        <i data-lucide="image-plus" class="w-5 h-5 text-indigo-400"></i>
                     </button>
-                    <button id="btn-settings" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-medium border border-studio-border transition flex items-center gap-2 shadow-sm active:scale-95">
-                        <i data-lucide="sliders" class="w-4 h-4 text-indigo-400"></i>
-                        <span data-i18n="settings">Settings</span>
+                    <button id="btn-settings" type="button" data-i18n-tooltip="settings" title="Settings" aria-label="Settings" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-medium border border-studio-border transition flex items-center justify-center shadow-sm active:scale-95">
+                        <i data-lucide="sliders" class="w-5 h-5 text-indigo-400"></i>
                     </button>
 
                     <!-- Επιλογέας Γλώσσας (Default: Αγγλικά) -->
@@ -142,17 +140,14 @@
             <div id="editor-toolbar" class="hidden flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-slate-900/80 border-b border-studio-border">
                 <!-- Επιλογή Λειτουργίας Σχεδίασης -->
                 <div class="flex items-center gap-1.5 bg-slate-950 p-1 rounded-xl border border-studio-border">
-                    <button id="mode-freehand" type="button" class="tool-btn px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 text-slate-400 hover:text-white transition" title="Freehand Drawing (Lasso)">
-                        <i data-lucide="pen-tool" class="w-3.5 h-3.5 text-indigo-400"></i>
-                        <span data-i18n="freehand">Freehand</span>
+                    <button id="mode-freehand" type="button" data-i18n-tooltip="freehand" class="tool-btn p-2 rounded-lg text-xs font-medium flex items-center justify-center text-slate-400 hover:text-white transition" title="Freehand" aria-label="Freehand">
+                        <i data-lucide="pen-tool" class="w-5 h-5 text-indigo-400"></i>
                     </button>
-                    <button id="mode-polygon" type="button" class="tool-btn px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 text-slate-400 hover:text-white transition" title="Click for straight lines (Double-click or Enter to close)">
-                        <i data-lucide="hexagon" class="w-3.5 h-3.5 text-indigo-400"></i>
-                        <span data-i18n="polygon">Polygon</span>
+                    <button id="mode-polygon" type="button" data-i18n-tooltip="polygon" class="tool-btn p-2 rounded-lg text-xs font-medium flex items-center justify-center text-slate-400 hover:text-white transition" title="Polygon" aria-label="Polygon">
+                        <i data-lucide="hexagon" class="w-5 h-5 text-indigo-400"></i>
                     </button>
-                    <button id="mode-rectangle" type="button" class="tool-btn active px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 bg-indigo-600 text-white shadow transition" title="Drag to select a rectangular crop area (Hold Shift for square)">
-                        <i data-lucide="square" class="w-3.5 h-3.5"></i>
-                        <span data-i18n="rectangle">Rectangle</span>
+                    <button id="mode-rectangle" type="button" data-i18n-tooltip="rectangle" class="tool-btn active p-2 rounded-lg text-xs font-medium flex items-center justify-center bg-indigo-600 text-white shadow transition" title="Rectangle" aria-label="Rectangle">
+                        <i data-lucide="square" class="w-5 h-5"></i>
                     </button>
                 </div>
 
@@ -168,15 +163,15 @@
 
                     <!-- Ενσωματωμένη Μπάρα Ζουμ στην Εργαλειοθήκη -->
                     <div id="zoom-bar" class="hidden w-full sm:w-64 shrink-0 items-center gap-1.5 bg-slate-950 px-2.5 py-1 rounded-xl border border-studio-border">
-                        <button id="btn-zoom-out" type="button" class="p-1 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white transition" title="Zoom Out (-)">
+                        <button id="btn-zoom-out" type="button" data-i18n-tooltip="zoomOut" class="p-1 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white transition" title="Zoom out" aria-label="Zoom out">
                             <i data-lucide="zoom-out" class="w-3.5 h-3.5"></i>
                         </button>
                         <input type="range" id="zoom-slider" min="25" max="400" step="5" value="100" class="flex-1 min-w-0 accent-indigo-500 cursor-pointer h-1.5 bg-slate-800 rounded-lg">
-                        <button id="btn-zoom-in" type="button" class="p-1 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white transition" title="Zoom In (+)">
+                        <button id="btn-zoom-in" type="button" data-i18n-tooltip="zoomIn" class="p-1 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white transition" title="Zoom in" aria-label="Zoom in">
                             <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
                         </button>
                         <span id="zoom-label" class="text-[11px] font-mono font-semibold text-indigo-300 min-w-[40px] text-center select-none">100%</span>
-                        <button id="btn-zoom-reset" type="button" class="px-1.5 py-0.5 rounded-md bg-slate-800/80 hover:bg-slate-700 text-[10px] font-medium text-slate-300 hover:text-white transition" title="Reset to 100%">
+                        <button id="btn-zoom-reset" type="button" data-i18n-tooltip="zoomReset" class="px-1.5 py-0.5 rounded-md bg-slate-800/80 hover:bg-slate-700 text-[10px] font-medium text-slate-300 hover:text-white transition" title="Reset zoom to 100%" aria-label="Reset zoom to 100%">
                             100%
                         </button>
                     </div>
@@ -187,25 +182,20 @@
                     <span id="selection-status" class="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700" data-i18n="noSelection">
                         No selection
                     </span>
-                    <button id="btn-select-all" type="button" disabled class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none text-slate-200 text-xs font-medium border border-studio-border flex items-center gap-1.5 transition active:scale-95">
-                        <i data-lucide="scan" class="w-3.5 h-3.5 text-indigo-400"></i>
-                        <span data-i18n="selectAll">Select all</span>
+                    <button id="btn-select-all" type="button" data-i18n-tooltip="selectAll" disabled title="Select all" aria-label="Select all" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none text-slate-200 text-xs font-medium border border-studio-border flex items-center justify-center transition active:scale-95">
+                        <i data-lucide="scan" class="w-5 h-5 text-indigo-400"></i>
                     </button>
-                    <button id="btn-pan-mode" type="button" aria-pressed="false" class="px-3 py-1.5 rounded-xl text-xs font-medium border flex items-center gap-1.5 transition bg-slate-800 hover:bg-indigo-600/30 hover:border-indigo-500/50 text-slate-200 border-studio-border" title="Move image instead of drawing a selection">
-                        <i data-lucide="hand" class="w-3.5 h-3.5 text-indigo-400"></i>
-                        <span class="hidden sm:inline" data-i18n="moveImage">Move image</span>
+                    <button id="btn-pan-mode" type="button" data-i18n-tooltip="moveImage" aria-pressed="false" class="p-2 rounded-xl text-xs font-medium border flex items-center justify-center transition bg-slate-800 hover:bg-indigo-600/30 hover:border-indigo-500/50 text-slate-200 border-studio-border" title="Move image" aria-label="Move image">
+                        <i data-lucide="hand" class="w-5 h-5 text-indigo-400"></i>
                     </button>
-                    <button id="btn-clear" type="button" disabled class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-950/60 hover:text-rose-300 hover:border-rose-800/60 disabled:opacity-40 disabled:pointer-events-none text-slate-200 text-xs font-medium border border-studio-border flex items-center gap-1.5 transition" title="Clear selection">
-                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                        <span class="hidden sm:inline" data-i18n="clear">Clear</span>
+                    <button id="btn-clear" type="button" data-i18n-tooltip="clear" disabled title="Clear" aria-label="Clear" class="p-2 rounded-xl bg-slate-800 hover:bg-rose-950/60 hover:text-rose-300 hover:border-rose-800/60 disabled:opacity-40 disabled:pointer-events-none text-slate-200 text-xs font-medium border border-studio-border flex items-center justify-center transition">
+                        <i data-lucide="trash-2" class="w-5 h-5"></i>
                     </button>
-                    <button id="btn-undo" type="button" disabled class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-indigo-600/30 hover:border-indigo-500/50 disabled:opacity-40 disabled:pointer-events-none text-slate-200 text-xs font-medium border border-studio-border flex items-center gap-1.5 transition" title="Undo last move (Ctrl+Z)">
-                        <i data-lucide="undo-2" class="w-3.5 h-3.5 text-indigo-400"></i>
-                        <span data-i18n="undo">Undo Move</span>
+                    <button id="btn-undo" type="button" data-i18n-tooltip="undo" disabled title="Undo Move" aria-label="Undo Move" class="p-2 rounded-xl bg-slate-800 hover:bg-indigo-600/30 hover:border-indigo-500/50 disabled:opacity-40 disabled:pointer-events-none text-slate-200 text-xs font-medium border border-studio-border flex items-center justify-center transition">
+                        <i data-lucide="undo-2" class="w-5 h-5 text-indigo-400"></i>
                     </button>
-                    <button id="btn-save-as" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold border border-indigo-500 flex items-center gap-1.5 shadow-sm transition active:scale-95">
-                        <i data-lucide="folder-down" class="w-3.5 h-3.5"></i>
-                        <span data-i18n="save">Save</span>
+                    <button id="btn-save-as" type="button" data-i18n-tooltip="save" title="Save" aria-label="Save" class="p-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold border border-indigo-500 flex items-center justify-center shadow-sm transition active:scale-95">
+                        <i data-lucide="folder-down" class="w-5 h-5"></i>
                     </button>
                 </div>
             </div>
@@ -247,7 +237,7 @@
                     <i data-lucide="sliders" class="w-4 h-4 text-indigo-400"></i>
                     <span data-i18n="settings">Settings</span>
                 </h2>
-                <button id="btn-settings-close" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
+                <button id="btn-settings-close" type="button" data-i18n-tooltip="close" title="Close" aria-label="Close" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
                     <i data-lucide="x" class="w-4 h-4"></i>
                     <span class="sr-only" data-i18n="close">Close</span>
                 </button>
@@ -385,6 +375,9 @@
                 close: 'Close',
                 invalidImage: 'Please select a valid image file.',
                 photoLoaded: 'Photo loaded! Draw the outline around your subject.',
+                zoomOut: 'Zoom out',
+                zoomIn: 'Zoom in',
+                zoomReset: 'Reset zoom to 100%',
                 zoomResetToast: 'Zoom reset to 100% and centered',
                 outlineCompleted: 'Outline completed! Click "Save" to crop and export.',
                 drawLargerShape: 'Draw a larger closed shape.',
@@ -440,6 +433,9 @@
                 close: 'Schließen',
                 invalidImage: 'Bitte wählen Sie eine gültige Bilddatei aus.',
                 photoLoaded: 'Foto geladen! Zeichnen Sie den Umriss um Ihr Motiv.',
+                zoomOut: 'Verkleinern',
+                zoomIn: 'Vergrößern',
+                zoomReset: 'Zoom auf 100 % zurücksetzen',
                 zoomResetToast: 'Zoom auf 100 % zurückgesetzt und zentriert',
                 outlineCompleted: 'Umriss fertig! Klicken Sie auf „Speichern“, um zuzuschneiden und zu exportieren.',
                 drawLargerShape: 'Zeichnen Sie eine größere geschlossene Form.',
@@ -495,6 +491,9 @@
                 close: 'Κλείσιμο',
                 invalidImage: 'Παρακαλώ επιλέξτε ένα έγκυρο αρχείο εικόνας.',
                 photoLoaded: 'Η φωτογραφία φορτώθηκε! Σχεδιάστε το περίγραμμα.',
+                zoomOut: 'Σμίκρυνση',
+                zoomIn: 'Μεγέθυνση',
+                zoomReset: 'Επαναφορά ζουμ στο 100%',
                 zoomResetToast: 'Επαναφορά ζουμ στο 100% και κεντράρισμα',
                 outlineCompleted: 'Το περίγραμμα ολοκληρώθηκε! Πατήστε «Αποθήκευση» για περικοπή και εξαγωγή.',
                 drawLargerShape: 'Σχεδιάστε ένα μεγαλύτερο κλειστό σχήμα.',
@@ -633,6 +632,14 @@
                 const text = t(key);
                 if (typeof text === 'string') {
                     el.textContent = text;
+                }
+            });
+
+            document.querySelectorAll('[data-i18n-tooltip]').forEach((el) => {
+                const text = t(el.dataset.i18nTooltip);
+                if (typeof text === 'string') {
+                    el.title = text;
+                    el.setAttribute('aria-label', text);
                 }
             });
 
@@ -883,8 +890,8 @@
         }, { passive: false });
 
         // --- Εναλλαγή Εργαλείων Σχεδίασης ---
-        const PAN_BTN_INACTIVE = 'px-3 py-1.5 rounded-xl text-xs font-medium border flex items-center gap-1.5 transition bg-slate-800 hover:bg-indigo-600/30 hover:border-indigo-500/50 text-slate-200 border-studio-border';
-        const PAN_BTN_ACTIVE = 'px-3 py-1.5 rounded-xl text-xs font-medium border flex items-center gap-1.5 transition bg-indigo-600 hover:bg-indigo-500 text-white border-indigo-500 shadow';
+        const PAN_BTN_INACTIVE = 'p-2 rounded-xl text-xs font-medium border flex items-center justify-center transition bg-slate-800 hover:bg-indigo-600/30 hover:border-indigo-500/50 text-slate-200 border-studio-border';
+        const PAN_BTN_ACTIVE = 'p-2 rounded-xl text-xs font-medium border flex items-center justify-center transition bg-indigo-600 hover:bg-indigo-500 text-white border-indigo-500 shadow';
 
         function getIdleCursor() {
             if (state.isSpacePressed || state.panImageMode) return 'grab';
@@ -922,10 +929,10 @@
                 const isActive = key === mode;
                 const icon = btn.querySelector('svg, i');
                 if (isActive) {
-                    btn.className = 'tool-btn active px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 bg-indigo-600 text-white shadow transition';
+                    btn.className = 'tool-btn active p-2 rounded-lg text-xs font-medium flex items-center justify-center bg-indigo-600 text-white shadow transition';
                     if (icon) icon.classList.remove('text-indigo-400');
                 } else {
-                    btn.className = 'tool-btn px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 text-slate-400 hover:text-white transition';
+                    btn.className = 'tool-btn p-2 rounded-lg text-xs font-medium flex items-center justify-center text-slate-400 hover:text-white transition';
                     if (icon) icon.classList.add('text-indigo-400');
                 }
             });
