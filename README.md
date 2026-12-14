@@ -35,7 +35,7 @@ A freehand image cropping editor that runs entirely in the browser. Draw a selec
   - Other formats (e.g. SVG, GIF, BMP, AVIF) → PNG to preserve transparency.
 - **OK** opens the browser's native Save As dialog when supported. Browsers without the File System Access API fall back to a normal download into the Downloads folder. Cancelling either dialog does not export a file.
 - If the original image can contain transparency (e.g. PNG, WebP, SVG, GIF) and JPG is selected for export, a confirmation warns that transparent areas will be filled with white or the selected background color.
-- English and Greek user interface.
+- English, German and Greek user interface.
 
 ## Getting started
 
