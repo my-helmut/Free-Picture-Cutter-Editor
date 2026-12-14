@@ -26,9 +26,8 @@ A freehand image cropping editor that runs entirely in the browser. Draw a selec
 
 ### Export
 
-- **Crop Selection** creates the full-resolution crop and enables **Save**.
-- Changing the selection, feathering, auto-trim, or the drawing mode invalidates the previous crop. Crop again before saving; zooming and panning do not invalidate it.
-- **Save** opens a modal with an editable file name and a choice of export format: **PNG**, **JPG** or **WebP**. **OK** starts the export, while **Cancel** closes the dialog without saving and discards unconfirmed edits.
+- **Save** is always available once an image is loaded. Clicking it automatically creates a full-resolution crop from the current selection and settings. A valid closed selection is required.
+- **Save** then opens a modal with an editable file name and a choice of export format: **PNG**, **JPG** or **WebP**. **OK** starts the export, while **Cancel** closes the dialog without saving and discards unconfirmed edits.
 - The export format is preselected based on the original image:
   - JPG → JPG
   - PNG → PNG
@@ -46,8 +45,8 @@ No build step or installation is required:
 2. Drag and drop an image onto the drop zone, or click **Choose File**.
 3. Pick a selection mode and draw around the area you want to keep.
 4. Open **Settings** to adjust feathering, the export background, or auto-trim.
-5. Click **Crop Selection**, then **Save**.
-6. Choose the file name and format in the Save dialog and click **OK**, or use **Cancel** to return without exporting.
+5. Click **Save** to crop the current selection automatically and open the Save dialog.
+6. Choose the file name and format, then click **OK**, or use **Cancel** to return without exporting.
 
 The page loads Tailwind CSS, the Inter font and Lucide icons from CDNs, so an internet connection is needed for the full styling and icons.
 

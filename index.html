@@ -185,15 +185,11 @@
                         <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                         <span class="hidden sm:inline" data-i18n="clear">Clear</span>
                     </button>
-                    <button id="btn-crop" type="button" disabled class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 disabled:from-slate-800 disabled:to-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed text-white text-xs font-semibold border border-transparent disabled:border-studio-border shadow-sm transition flex items-center gap-1.5 active:scale-95">
-                        <i data-lucide="crop" class="w-3.5 h-3.5"></i>
-                        <span data-i18n="cropSelection">Crop Selection</span>
-                    </button>
                     <button id="btn-undo" type="button" disabled class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-indigo-600/30 hover:border-indigo-500/50 disabled:opacity-40 disabled:pointer-events-none text-slate-200 text-xs font-medium border border-studio-border flex items-center gap-1.5 transition" title="Undo last move (Ctrl+Z)">
                         <i data-lucide="undo-2" class="w-3.5 h-3.5 text-indigo-400"></i>
                         <span data-i18n="undo">Undo Move</span>
                     </button>
-                    <button id="btn-save-as" type="button" disabled class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed text-white text-xs font-semibold border border-indigo-500 disabled:border-studio-border flex items-center gap-1.5 shadow-sm transition active:scale-95">
+                    <button id="btn-save-as" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold border border-indigo-500 flex items-center gap-1.5 shadow-sm transition active:scale-95">
                         <i data-lucide="folder-down" class="w-3.5 h-3.5"></i>
                         <span data-i18n="save">Save</span>
                     </button>
@@ -361,7 +357,6 @@
                 feather: 'Edge feathering',
                 autoTrim: 'Auto-trim transparent bounds',
                 selectAll: 'Select all',
-                cropSelection: 'Crop Selection',
                 exportBgLabel: 'Export Background:',
                 bgTransparent: 'Transparent',
                 bgWhite: 'White',
@@ -376,15 +371,15 @@
                 invalidImage: 'Please select a valid image file.',
                 photoLoaded: 'Photo loaded! Draw the outline around your subject.',
                 zoomResetToast: 'Zoom reset to 100% and centered',
-                outlineCompleted: 'Outline completed! Click "Crop Selection".',
+                outlineCompleted: 'Outline completed! Click "Save" to crop and export.',
                 drawLargerShape: 'Draw a larger closed shape.',
-                polygonClosed: 'Polygon closed! Click "Crop Selection".',
-                rectangleCompleted: 'Rectangle selected! Adjust handles or click "Crop Selection".',
-                selectAllToast: 'Whole image selected. Click "Crop Selection".',
+                polygonClosed: 'Polygon closed! Click "Save" to crop and export.',
+                rectangleCompleted: 'Rectangle selected! Adjust handles or click "Save" to crop and export.',
+                selectAllToast: 'Whole image selected. Click "Save" to crop and export.',
                 drawLargerRect: 'Drag to draw a larger rectangle.',
                 undoToast: 'Undid last move.',
                 clearToast: 'Selection cleared.',
-                cropSuccess: 'Crop completed successfully!',
+                selectionRequired: 'Create a closed selection before saving.',
                 exportError: 'Error creating the image file.',
                 jpgTransparencyWarning: 'The original image may contain transparency. JPG does not support transparency, so transparent areas will be filled with white (or the selected background color).\n\nContinue saving as JPG?',
                 savedAsSuccess: (name) => `Image saved successfully as "${name}"!`,
@@ -416,7 +411,6 @@
                 feather: 'Απάλυνση άκρων (Feather)',
                 autoTrim: 'Αυτόματη προσαρμογή ορίων (Trim)',
                 selectAll: 'Επιλογή όλης της εικόνας',
-                cropSelection: 'Περικοπή Επιλογής',
                 exportBgLabel: 'Φόντο Εξαγωγής:',
                 bgTransparent: 'Διαφανές',
                 bgWhite: 'Λευκό',
@@ -431,15 +425,15 @@
                 invalidImage: 'Παρακαλώ επιλέξτε ένα έγκυρο αρχείο εικόνας.',
                 photoLoaded: 'Η φωτογραφία φορτώθηκε! Σχεδιάστε το περίγραμμα.',
                 zoomResetToast: 'Επαναφορά ζουμ στο 100% και κεντράρισμα',
-                outlineCompleted: 'Το περίγραμμα ολοκληρώθηκε! Πατήστε «Περικοπή Επιλογής».',
+                outlineCompleted: 'Το περίγραμμα ολοκληρώθηκε! Πατήστε «Αποθήκευση» για περικοπή και εξαγωγή.',
                 drawLargerShape: 'Σχεδιάστε ένα μεγαλύτερο κλειστό σχήμα.',
-                polygonClosed: 'Το πολύγωνο έκλεισε! Πατήστε «Περικοπή Επιλογής».',
-                rectangleCompleted: 'Η ορθογώνια επιλογή είναι έτοιμη! Προσαρμόστε τις λαβές ή πατήστε «Περικοπή Επιλογής».',
-                selectAllToast: 'Ολόκληρη η εικόνα επιλέχθηκε. Πατήστε «Περικοπή Επιλογής».',
+                polygonClosed: 'Το πολύγωνο έκλεισε! Πατήστε «Αποθήκευση» για περικοπή και εξαγωγή.',
+                rectangleCompleted: 'Η ορθογώνια επιλογή είναι έτοιμη! Προσαρμόστε τις λαβές ή πατήστε «Αποθήκευση» για περικοπή και εξαγωγή.',
+                selectAllToast: 'Ολόκληρη η εικόνα επιλέχθηκε. Πατήστε «Αποθήκευση» για περικοπή και εξαγωγή.',
                 drawLargerRect: 'Σύρετε για να σχεδιάσετε ένα μεγαλύτερο ορθογώνιο.',
                 undoToast: 'Αναιρέθηκε η τελευταία κίνηση.',
                 clearToast: 'Η επιλογή καθαρίστηκε.',
-                cropSuccess: 'Η περικοπή ολοκληρώθηκε με επιτυχία!',
+                selectionRequired: 'Δημιουργήστε πρώτα μια κλειστή επιλογή για αποθήκευση.',
                 exportError: 'Σφάλμα κατά τη δημιουργία του αρχείου εικόνας.',
                 jpgTransparencyWarning: 'Η αρχική εικόνα μπορεί να περιέχει διαφάνεια. Το JPG δεν υποστηρίζει διαφάνεια, οπότε οι διαφανείς περιοχές θα γεμίσουν με λευκό (ή το επιλεγμένο χρώμα φόντου).\n\nΣυνέχεια αποθήκευσης ως JPG;',
                 savedAsSuccess: (name) => `Η εικόνα αποθηκεύτηκε επιτυχώς ως "${name}"!`,
@@ -521,7 +515,6 @@
         const autoTrimCheckbox = document.getElementById('auto-trim');
         const autoTrimRow = document.getElementById('auto-trim-row');
         const btnSelectAll = document.getElementById('btn-select-all');
-        const btnCrop = document.getElementById('btn-crop');
         const selectionStatus = document.getElementById('selection-status');
 
         const bgOptionBtns = document.querySelectorAll('.bg-option-btn');
@@ -614,16 +607,13 @@
             }
         };
 
-        function updateSaveAvailability() {
-            const hasCrop = Boolean(state.croppedCanvas);
-            btnSaveAs.disabled = !hasCrop || state.isSaving;
-            btnSaveConfirm.disabled = !hasCrop || state.isSaving;
+        function updateSaveDialogState() {
+            btnSaveConfirm.disabled = state.isSaving;
             btnSaveCancel.disabled = state.isSaving;
         }
 
         function invalidateCroppedResult() {
             state.croppedCanvas = null;
-            updateSaveAvailability();
         }
 
         function beginSelectionChange(recordHistory = true) {
@@ -1364,7 +1354,6 @@
             const canUndo = hasPoints || state.history.length > 0;
             btnUndo.disabled = !canUndo;
             btnClear.disabled = !hasPoints;
-            btnCrop.disabled = !state.isClosed;
             btnSelectAll.disabled = !state.image || canvas.width === 0 || canvas.height === 0;
 
             const rectDims = state.mode === 'rectangle' ? getFullResRectDimensions() : null;
@@ -1385,8 +1374,6 @@
                 selectionStatus.textContent = t('noSelection');
                 selectionStatus.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700';
             }
-
-            updateSaveAvailability();
         }
 
         // --- Συντομεύσεις Πληκτρολογίου ---
@@ -1408,9 +1395,9 @@
             } else if (e.key === 'Enter' && state.mode === 'polygon' && !state.isClosed && state.points.length >= 3) {
                 e.preventDefault();
                 closePolygon();
-            } else if (e.key === 'Enter' && state.isClosed && !btnCrop.disabled) {
+            } else if (e.key === 'Enter' && state.isClosed) {
                 e.preventDefault();
-                btnCrop.click();
+                btnSaveAs.click();
             } else if (e.key === 'Escape') {
                 if (state.points.length > 0) {
                     beginSelectionChange();
@@ -1560,8 +1547,11 @@
         });
 
         // --- Εκτέλεση Περικοπής σε Πλήρη Ανάλυση ---
-        btnCrop.addEventListener('click', () => {
-            if (!state.image || !state.isClosed || state.points.length < 3) return;
+        function cropSelection() {
+            if (!state.image || !state.isClosed || state.points.length < 3) {
+                showToast(t('selectionRequired'), 'info');
+                return false;
+            }
 
             beginSelectionChange();
 
@@ -1662,9 +1652,8 @@
             }
 
             state.croppedCanvas = finalCanvas;
-            updateSaveAvailability();
-            showToast(t('cropSuccess'), 'success');
-        });
+            return true;
+        }
 
         // --- Επιλογή Φόντου ---
         bgOptionBtns.forEach((btn) => {
@@ -1774,7 +1763,8 @@
         }
 
         btnSaveAs.addEventListener('click', () => {
-            if (!state.croppedCanvas || state.isSaving || saveDialog.open) return;
+            if (state.isSaving || saveDialog.open) return;
+            if (!cropSelection()) return;
             restoreSaveDialogFields();
             saveDialog.showModal();
             exportFilenameInput.focus();
@@ -1788,7 +1778,7 @@
             state.exportFilename = exportFilenameInput.value;
             state.exportFormat = exportFormatSelect.value;
             state.isSaving = true;
-            updateSaveAvailability();
+            updateSaveDialogState();
 
             try {
                 const saved = await saveImageToComputer();
@@ -1798,7 +1788,7 @@
                 showToast(t('exportError'), 'error');
             } finally {
                 state.isSaving = false;
-                updateSaveAvailability();
+                updateSaveDialogState();
             }
         });
 
