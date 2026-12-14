@@ -1,5 +1,7 @@
 ﻿# Free Picture Cutter Editor
 
+[English](README.md) | [Deutsch](README.de.md) | [Ελληνικά](README.el.md)
+
 A freehand image cropping editor that runs entirely in the browser. Draw a selection around the part of an image you want to keep, crop it, and export it locally — no uploads and no server.
 
 ## Features
@@ -38,7 +40,7 @@ A freehand image cropping editor that runs entirely in the browser. Draw a selec
 - **OK** opens the browser's native Save As dialog when supported. Browsers without the File System Access API fall back to a normal download into the Downloads folder. Cancelling either dialog does not export a file.
 - If the original image can contain transparency (e.g. PNG, WebP, SVG, GIF) and JPG is selected for export, a confirmation warns that transparent areas will be filled with white or the selected background color.
 - English, German and Greek user interface.
-- A localized info dialog links to this project and to billys149's original repository, which also provides a README.
+- A localized info dialog highlights the README for the selected language and links equally to this project and billys149's original repository.
 
 ## Getting started
 
@@ -69,4 +71,7 @@ The page loads Tailwind CSS, the Inter font and Lucide icons from CDNs, so an in
 ## Project structure
 
 - `index.html` — the complete application (UI, styles and logic)
-- `README.md` — this documentation
+- `favicon.svg` — the app icon and browser favicon
+- `README.md` — English documentation
+- `README.de.md` — German documentation
+- `README.el.md` — Greek documentation

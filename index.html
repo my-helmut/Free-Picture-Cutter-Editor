@@ -306,6 +306,15 @@
             </div>
 
             <div class="flex flex-col gap-4">
+                <a id="current-readme-link" href="https://github.com/my-helmut/Free-Picture-Cutter-Editor#readme" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-4 rounded-xl bg-indigo-500/10 border border-indigo-500/40 hover:border-indigo-400 hover:bg-indigo-500/20 transition group">
+                    <i data-lucide="book-open" class="w-5 h-5 text-indigo-300 shrink-0"></i>
+                    <span class="min-w-0">
+                        <span class="block text-sm font-semibold text-indigo-200 group-hover:text-white" data-i18n="readmeTitle">Documentation for this version</span>
+                        <span class="block mt-1 text-xs text-slate-300 leading-relaxed" data-i18n="readmeDescription">The README in this repository describes the current features and workflow.</span>
+                    </span>
+                    <i data-lucide="external-link" class="w-4 h-4 ml-auto text-indigo-300 shrink-0"></i>
+                </a>
+
                 <a id="project-repo-link" href="https://github.com/my-helmut/Free-Picture-Cutter-Editor" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3 rounded-xl bg-slate-900/70 border border-studio-border hover:border-indigo-500/60 hover:bg-indigo-500/10 transition group">
                     <i data-lucide="github" class="w-5 h-5 text-indigo-400 shrink-0"></i>
                     <span class="min-w-0">
@@ -315,15 +324,14 @@
                     <i data-lucide="external-link" class="w-4 h-4 ml-auto text-slate-500 shrink-0"></i>
                 </a>
 
-                <div class="rounded-xl bg-slate-900/60 border border-studio-border p-4 space-y-3">
-                    <p class="text-sm text-slate-300 leading-relaxed" data-i18n="originalThanks">Thank you to billys149, the original author, for creating the original project.</p>
-                    <a id="original-repo-link" href="https://github.com/billys149/Free-Picture-Cutter-Editor" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm text-indigo-400 hover:text-indigo-300 font-medium transition">
-                        <i data-lucide="github" class="w-4 h-4"></i>
-                        <span data-i18n="originalRepository">Original repository</span>
-                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                    </a>
-                    <p class="text-xs text-slate-400 leading-relaxed" data-i18n="originalReadme">A README is also available in the original repository.</p>
-                </div>
+                <a id="original-repo-link" href="https://github.com/billys149/Free-Picture-Cutter-Editor" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3 rounded-xl bg-slate-900/70 border border-studio-border hover:border-indigo-500/60 hover:bg-indigo-500/10 transition group">
+                    <i data-lucide="github" class="w-5 h-5 text-indigo-400 shrink-0"></i>
+                    <span class="min-w-0">
+                        <span class="block text-sm font-medium text-slate-200 group-hover:text-white" data-i18n="originalRepository">Original repository</span>
+                        <span class="block text-[11px] text-slate-400 break-all">billys149/Free-Picture-Cutter-Editor</span>
+                    </span>
+                    <i data-lucide="external-link" class="w-4 h-4 ml-auto text-slate-500 shrink-0"></i>
+                </a>
             </div>
 
             <div class="flex justify-end pt-1">
@@ -422,9 +430,9 @@
                 close: 'Close',
                 info: 'About this project',
                 projectRepository: 'Project repository',
-                originalThanks: 'Thank you to billys149, the original author, for creating the original project.',
+                readmeTitle: 'Documentation for this version',
+                readmeDescription: 'The README in this repository describes the current features and workflow.',
                 originalRepository: 'Original repository',
-                originalReadme: 'A README is also available in the original repository.',
                 invalidImage: 'Please select a valid image file.',
                 photoLoaded: 'Photo loaded! Draw the outline around your subject.',
                 zoomOut: 'Zoom out',
@@ -485,9 +493,9 @@
                 close: 'Schließen',
                 info: 'Über dieses Projekt',
                 projectRepository: 'Projekt-Repository',
-                originalThanks: 'Vielen Dank an den Originalautor billys149 für die Erstellung des ursprünglichen Projekts.',
+                readmeTitle: 'Dokumentation zu dieser Version',
+                readmeDescription: 'Die README in diesem Repository beschreibt den aktuellen Funktionsumfang und die Bedienung dieser Version.',
                 originalRepository: 'Original-Repository',
-                originalReadme: 'Im Original-Repository liegt ebenfalls eine README bereit.',
                 invalidImage: 'Bitte wählen Sie eine gültige Bilddatei aus.',
                 photoLoaded: 'Foto geladen! Zeichnen Sie den Umriss um Ihr Motiv.',
                 zoomOut: 'Verkleinern',
@@ -548,9 +556,9 @@
                 close: 'Κλείσιμο',
                 info: 'Σχετικά με το έργο',
                 projectRepository: 'Αποθετήριο έργου',
-                originalThanks: 'Ευχαριστούμε τον δημιουργό billys149 για το αρχικό έργο.',
+                readmeTitle: 'Τεκμηρίωση για αυτή την έκδοση',
+                readmeDescription: 'Το README σε αυτό το αποθετήριο περιγράφει τις τρέχουσες δυνατότητες και τη λειτουργία της έκδοσης.',
                 originalRepository: 'Αρχικό αποθετήριο',
-                originalReadme: 'Στο αρχικό αποθετήριο διατίθεται επίσης ένα README.',
                 invalidImage: 'Παρακαλώ επιλέξτε ένα έγκυρο αρχείο εικόνας.',
                 photoLoaded: 'Η φωτογραφία φορτώθηκε! Σχεδιάστε το περίγραμμα.',
                 zoomOut: 'Σμίκρυνση',
@@ -647,6 +655,12 @@
         const btnInfo = document.getElementById('btn-info');
         const btnInfoClose = document.getElementById('btn-info-close');
         const btnInfoDone = document.getElementById('btn-info-done');
+        const currentReadmeLink = document.getElementById('current-readme-link');
+        const README_URLS = {
+            en: 'https://github.com/my-helmut/Free-Picture-Cutter-Editor#readme',
+            de: 'https://github.com/my-helmut/Free-Picture-Cutter-Editor/blob/main/README.de.md',
+            el: 'https://github.com/my-helmut/Free-Picture-Cutter-Editor/blob/main/README.el.md'
+        };
 
         const straightenRange = document.getElementById('straighten-range');
         const straightenValue = document.getElementById('straighten-value');
@@ -680,6 +694,7 @@
             state.lang = translations[lang] ? lang : 'en';
             document.documentElement.lang = state.lang;
             document.title = t('pageTitle');
+            currentReadmeLink.href = README_URLS[state.lang] || README_URLS.en;
 
             langButtons.forEach((btn) => {
                 const isActive = btn.dataset.lang === state.lang;
