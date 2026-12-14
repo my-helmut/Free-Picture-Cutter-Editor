@@ -1676,16 +1676,34 @@
 
         // --- Εκτέλεση Περικοπής σε Πλήρη Ανάλυση ---
         function cropSelection() {
-            if (!state.image || !state.isClosed || state.points.length < 3) {
+            // Ein noch ausstehendes Slider-Update muss vor dem Export angewendet werden.
+            if (straightenFrame !== null) {
+                cancelAnimationFrame(straightenFrame);
+                straightenFrame = null;
+                applyStraighten();
+            }
+
+            const hasClosedSelection = state.isClosed && state.points.length >= 3;
+            const useFullStraightenedImage = Boolean(state.image && state.straighten !== 0 && state.points.length === 0);
+
+            if (!state.image || (!hasClosedSelection && !useFullStraightenedImage)) {
                 showToast(t('selectionRequired'), 'info');
                 return false;
             }
 
-            beginSelectionChange();
+            const selectionPoints = useFullStraightenedImage
+                ? rectToPoints({ x: 0, y: 0, w: canvas.width, h: canvas.height })
+                : state.points;
+
+            if (useFullStraightenedImage) {
+                invalidateCroppedResult();
+            } else {
+                beginSelectionChange();
+            }
 
             const ratioX = state.image.width / canvas.width;
             const ratioY = state.image.height / canvas.height;
-            const fullPoints = state.points.map((pt) => ({
+            const fullPoints = selectionPoints.map((pt) => ({
                 x: pt.x * ratioX,
                 y: pt.y * ratioY
             }));
@@ -1751,7 +1769,7 @@
 
             let finalCanvas = cutCanvas;
 
-            if (state.autoTrim && state.mode !== 'rectangle') {
+            if (!useFullStraightenedImage && state.autoTrim && state.mode !== 'rectangle') {
                 const imgData = cutCtx.getImageData(0, 0, boxW, boxH);
                 const data = imgData.data;
                 let top = boxH, left = boxW, right = -1, bottom = -1;
